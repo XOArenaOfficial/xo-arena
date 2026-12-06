@@ -286,17 +286,237 @@ footer{text-align:center;color:var(--muted);padding:28px;font-size:12px}
 
 <script>
 const $=id=>document.getElementById(id);
+  const translations = {
+en: {
+welcome:"Welcome to",
+tagline:"Play. Compete. Level up. Become a champion.",
+explore:"Explore Games",
+arena:"Game Arena",
+choose:"Choose your game and challenge the AI or a friend.",
+play:"Play Now",
+stats:"Your Statistics",
+wins:"Wins",
+losses:"Losses",
+draws:"Draws",
+matches:"Matches",
+challenge:"Daily Challenge",
+achievements:"Achievements",
+recent:"Recent Matches",
+online:"Online Multiplayer",
+coming:"COMING SOON",
+settings:"Settings",
+sound:"Sound effects",
+vibration:"Vibration",
+language:"Language",
+home:"Home",
+newMatch:"New Match",
+yourTurn:"Your turn (X)",
+aiTurn:"AI's turn (O)",
+thinking:"AI is thinking...",
+playerTurn:"Player's turn",
+youWin:"YOU WIN!",
+aiWins:"AI WINS!",
+draw:"It's a draw!",
+difficulty:"AI Difficulty",
+easy:"Easy",
+medium:"Medium",
+hard:"Hard"
+},
+
+hi: {
+welcome:"आपका स्वागत है",
+tagline:"खेलें। मुकाबला करें। आगे बढ़ें। चैंपियन बनें।",
+explore:"गेम देखें",
+arena:"गेम एरीना",
+choose:"अपना गेम चुनें और AI या दोस्त को चुनौती दें।",
+play:"अभी खेलें",
+stats:"आपके आँकड़े",
+wins:"जीत",
+losses:"हार",
+draws:"ड्रॉ",
+matches:"मैच",
+challenge:"दैनिक चुनौती",
+achievements:"उपलब्धियाँ",
+recent:"हाल के मैच",
+online:"ऑनलाइन मल्टीप्लेयर",
+coming:"जल्द आ रहा है",
+settings:"सेटिंग्स",
+sound:"साउंड इफेक्ट",
+vibration:"वाइब्रेशन",
+language:"भाषा",
+home:"होम",
+newMatch:"नया मैच",
+yourTurn:"आपकी बारी (X)",
+aiTurn:"AI की बारी (O)",
+thinking:"AI सोच रहा है...",
+playerTurn:"खिलाड़ी की बारी",
+youWin:"आप जीत गए!",
+aiWins:"AI जीत गया!",
+draw:"मैच ड्रॉ!",
+difficulty:"AI कठिनाई",
+easy:"आसान",
+medium:"मध्यम",
+hard:"कठिन"
+},
+
+es: {
+welcome:"Bienvenido a",
+tagline:"Juega. Compite. Sube de nivel. Sé campeón.",
+explore:"Explorar juegos",
+arena:"Arena de juegos",
+choose:"Elige un juego y desafía a la IA o a un amigo.",
+play:"Jugar ahora",
+stats:"Tus estadísticas",
+wins:"Victorias",
+losses:"Derrotas",
+draws:"Empates",
+matches:"Partidas",
+challenge:"Desafío diario",
+achievements:"Logros",
+recent:"Partidas recientes",
+online:"Multijugador online",
+coming:"PRÓXIMAMENTE",
+settings:"Configuración",
+sound:"Efectos de sonido",
+vibration:"Vibración",
+language:"Idioma",
+home:"Inicio",
+newMatch:"Nueva partida",
+yourTurn:"Tu turno (X)",
+aiTurn:"Turno de la IA (O)",
+thinking:"La IA está pensando...",
+playerTurn:"Turno del jugador",
+youWin:"¡HAS GANADO!",
+aiWins:"¡GANA LA IA!",
+draw:"¡Empate!",
+difficulty:"Dificultad de IA",
+easy:"Fácil",
+medium:"Medio",
+hard:"Difícil"
+},
+
+fr: {
+welcome:"Bienvenue sur",
+tagline:"Jouez. Rivalisez. Progressez. Devenez champion.",
+explore:"Explorer les jeux",
+arena:"Arène de jeux",
+choose:"Choisissez un jeu et défiez l'IA ou un ami.",
+play:"Jouer",
+stats:"Vos statistiques",
+wins:"Victoires",
+losses:"Défaites",
+draws:"Égalités",
+matches:"Matchs",
+challenge:"Défi quotidien",
+achievements:"Succès",
+recent:"Matchs récents",
+online:"Multijoueur en ligne",
+coming:"BIENTÔT DISPONIBLE",
+settings:"Paramètres",
+sound:"Effets sonores",
+vibration:"Vibration",
+language:"Langue",
+home:"Accueil",
+newMatch:"Nouveau match",
+yourTurn:"À vous de jouer (X)",
+aiTurn:"Tour de l'IA (O)",
+thinking:"L'IA réfléchit...",
+playerTurn:"Tour du joueur",
+youWin:"VOUS AVEZ GAGNÉ !",
+aiWins:"L'IA A GAGNÉ !",
+draw:"Match nul !",
+difficulty:"Difficulté de l'IA",
+easy:"Facile",
+medium:"Moyen",
+hard:"Difficile"
+},
+
+de: {
+welcome:"Willkommen bei",
+tagline:"Spiele. Kämpfe. Steige auf. Werde Champion.",
+explore:"Spiele entdecken",
+arena:"Spiele-Arena",
+choose:"Wähle ein Spiel und fordere die KI oder einen Freund heraus.",
+play:"Jetzt spielen",
+stats:"Deine Statistiken",
+wins:"Siege",
+losses:"Niederlagen",
+draws:"Unentschieden",
+matches:"Spiele",
+challenge:"Tägliche Herausforderung",
+achievements:"Erfolge",
+recent:"Letzte Spiele",
+online:"Online-Multiplayer",
+coming:"DEMNÄCHST",
+settings:"Einstellungen",
+sound:"Soundeffekte",
+vibration:"Vibration",
+language:"Sprache",
+home:"Startseite",
+newMatch:"Neues Spiel",
+yourTurn:"Du bist dran (X)",
+aiTurn:"KI ist dran (O)",
+thinking:"KI denkt nach...",
+playerTurn:"Spieler ist dran",
+youWin:"DU GEWINNST!",
+aiWins:"KI GEWINNT!",
+draw:"Unentschieden!",
+difficulty:"KI-Schwierigkeit",
+easy:"Einfach",
+medium:"Mittel",
+hard:"Schwer"
+},
+
+ja: {
+welcome:"ようこそ",
+tagline:"プレイ。対戦。レベルアップ。チャンピオンになろう。",
+explore:"ゲームを見る",
+arena:"ゲームアリーナ",
+choose:"ゲームを選んでAIや友達に挑戦しよう。",
+play:"プレイ",
+stats:"あなたの統計",
+wins:"勝利",
+losses:"敗北",
+draws:"引き分け",
+matches:"試合",
+challenge:"デイリーチャレンジ",
+achievements:"実績",
+recent:"最近の試合",
+online:"オンラインマルチプレイヤー",
+coming:"近日公開",
+settings:"設定",
+sound:"効果音",
+vibration:"振動",
+language:"言語",
+home:"ホーム",
+newMatch:"新しい試合",
+yourTurn:"あなたの番 (X)",
+aiTurn:"AIの番 (O)",
+thinking:"AIが考えています...",
+playerTurn:"プレイヤーの番",
+youWin:"あなたの勝利！",
+aiWins:"AIの勝利！",
+draw:"引き分け！",
+difficulty:"AIの難易度",
+easy:"簡単",
+medium:"普通",
+hard:"難しい"
+}
+};
 const KEY="xoArenaUltimate13";
 const fresh=()=>({
  name:"Player",avatar:"🎮",xp:0,wins:0,losses:0,draws:0,matches:0,
  sound:true,vibrate:true,theme:"dark",language:"en",recent:[],
  questDate:new Date().toDateString(),quest:0,questClaimed:false,
- achievements:[]
+ achievements:[],playedGames:[]
 });
 let data;
 try{data={...fresh(),...JSON.parse(localStorage.getItem(KEY)||"{}")}}
 catch(e){data=fresh()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
+  function t(key){
+ return translations[data.language]?.[key] || translations.en[key] || key;
+  }
 let game="xo",mode="ai",difficulty="medium",turn="X",over=false,aiBusy=false;
 let xo=[],c4=[],hEdges=[],vEdges=[],boxes=[],aiTimer=null;
 let roundX=0,roundO=0;
@@ -307,9 +527,72 @@ const achievementList=[
  ["perfect","Unbeatable","Win 5 matches","👑"],
  ["allgames","Game Explorer","Play all three games","🌍"]
 ];
-let playedGames=[];
+let playedGames=Array.isArray(data.playedGames)?data.playedGames:[];
 
+  function applyLanguage(){
+ const set=(id,key)=>{
+  const el=$(id);
+  if(el)el.textContent=t(key);
+ };
+
+ const gameNames={xo:"Tic Tac Toe",c4:"Connect Four",dots:"Dots and Boxes"};
+ $("gameTitle").textContent=gameNames[game]||"XO Arena";
+
+ const statKeys=["wins","losses","draws","matches"];
+ document.querySelectorAll(".statsgrid .stat span").forEach((el,i)=>{
+  if(statKeys[i])el.textContent=t(statKeys[i]);
+ });
+
+ document.querySelector(".hero h1").innerHTML=
+  t("welcome")+" <span class='gradient'>XO Arena</span>";
+
+ document.querySelector(".hero p").textContent=t("tagline");
+
+ document.querySelector(".hero .primary").textContent=t("explore");
+
+ document.querySelector("#games h2").textContent="🎮 "+t("arena");
+
+ document.querySelector("#games > .muted").textContent=t("choose");
+
+ document.querySelectorAll(".play").forEach(b=>{
+  b.textContent=t("play");
+ });
+
+ const challengeHeading=document.querySelector(".challenge h2");
+ if(challengeHeading)challengeHeading.textContent="🎯 "+t("challenge");
+ const badgesHeading=$("badges")?.parentElement?.querySelector("h2");
+ if(badgesHeading)badgesHeading.textContent="🏆 "+t("achievements");
+ const recentHeading=$("recentList")?.parentElement?.querySelector("h2");
+ if(recentHeading)recentHeading.textContent="🕹 "+t("recent");
+ const sections=document.querySelectorAll("#homeScreen .section");
+ const onlineHeading=sections.length?sections[sections.length-1].querySelector("h2"):null;
+ if(onlineHeading)onlineHeading.textContent="🌐 "+t("online");
+
+ $("aiButton").textContent="🤖 Play vs AI";
+ $("twoButton").textContent="👥 2 Players";
+
+ $("difficulty").options[0].text="🟢 "+t("easy");
+ $("difficulty").options[1].text="🟡 "+t("medium");
+ $("difficulty").options[2].text="🔴 "+t("hard");
+
+ document.querySelectorAll(".back").forEach(b=>{
+  b.textContent="← "+t("home");
+ });
+
+ document.querySelectorAll(".restart").forEach(b=>{
+  b.textContent="↻ "+t("newMatch");
+ });
+
+ render();
+  }
+function refreshDailyQuest(){
+ const today=new Date().toDateString();
+ if(data.questDate!==today){
+  data.questDate=today;data.quest=0;data.questClaimed=false;save();
+ }
+}
 function updateHome(){
+ refreshDailyQuest();
  $("profileName").textContent=data.name;
  $("avatarDisplay").textContent=data.avatar;
  const level=Math.floor(data.xp/100)+1;
@@ -349,6 +632,7 @@ function editProfile(){
  const choice=prompt("Choose avatar number:\n"+avatars.map((a,i)=>(i+1)+". "+a).join("\n"),"1");
  if(choice&&avatars[Number(choice)-1])data.avatar=avatars[Number(choice)-1];
  save();updateHome();
+applyLanguage();
 }
 function toggleTheme(){
  data.theme=data.theme==="dark"?"light":"dark";
@@ -372,7 +656,12 @@ function goHome(){
 }
 $("soundToggle").onchange=e=>{data.sound=e.target.checked;save()};
 $("vibrateToggle").onchange=e=>{data.vibrate=e.target.checked;save()};
-$("language").onchange=e=>{data.language=e.target.value;save()};
+$("language").onchange=e=>{
+ data.language=e.target.value;
+ save();
+ updateHome();
+ applyLanguage();
+};
 
 function sound(type){
  if(!data.sound)return;
@@ -467,6 +756,9 @@ function finish(result){
   }
  }
  data.matches++;
+ if(!Array.isArray(data.playedGames))data.playedGames=[];
+ if(!data.playedGames.includes(game))data.playedGames.push(game);
+ playedGames=data.playedGames;
  if(data.questDate!==new Date().toDateString()){
   data.questDate=new Date().toDateString();data.quest=0;data.questClaimed=false;
  }
@@ -719,6 +1011,7 @@ function runAI(){
   }else{
    const e=chooseDots();if(!e)return;
    playDots(e[0],e[1],e[2],"O");
+   if(!over&&mode==="ai"&&turn==="O")runAI();
   }
  },400);
 }
