@@ -1,293 +1,313 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080b18">
 <title>XO Arena Ultimate</title>
 <style>
 :root{
- --bg:#080b18;--panel:#11182b;--panel2:#19233c;
- --text:#f4f6ff;--muted:#929db7;--blue:#42c9ff;
- --purple:#a66bff;--border:#27334e;--green:#39d9a0;
+--bg:#080b18;--panel:#11182b;--panel2:#19233c;
+--text:#f4f6ff;--muted:#929db7;--blue:#42c9ff;
+--purple:#a66bff;--border:#27334e;--green:#39d9a0;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);
- font-family:Arial,sans-serif;transition:.2s}
+font-family:Arial,sans-serif;transition:.2s}
 body.light{--bg:#f4f6ff;--panel:#fff;--panel2:#edf0ff;
- --text:#171c30;--muted:#778096;--border:#e2e6f3}
+--text:#171c30;--muted:#778096;--border:#e2e6f3}
 button,input,select{font:inherit}
 button{cursor:pointer}
 button:disabled{cursor:default;opacity:.7}
 header{height:68px;border-bottom:1px solid var(--border);
- background:var(--panel);position:sticky;top:0;z-index:5}
+background:var(--panel);position:sticky;top:0;z-index:5}
 .nav{max-width:1050px;width:92%;height:100%;margin:auto;
- display:flex;align-items:center;justify-content:space-between}
+display:flex;align-items:center;justify-content:space-between}
 .logo{font-size:22px;font-weight:900;letter-spacing:-1px}
 .logo span{color:var(--blue)}
 .navright{display:flex;gap:8px}
 .smallbtn{border:1px solid var(--border);background:var(--panel2);
- color:var(--text);border-radius:10px;padding:9px 12px}
+color:var(--text);border-radius:10px;padding:9px 12px}
 .container{width:min(1050px,92%);margin:auto}
 .hero{margin:25px 0;padding:42px 20px;border-radius:25px;
- text-align:center;background:linear-gradient(125deg,#1554b8,#8249dc);
- box-shadow:0 15px 40px #315bdb35}
+text-align:center;background:linear-gradient(125deg,#1554b8,#8249dc);
+box-shadow:0 15px 40px #315bdb35}
 .hero small{background:#ffffff25;padding:8px 12px;border-radius:30px}
 .hero h1{font-size:clamp(32px,8vw,54px);margin:22px 0 10px}
 .hero p{color:#e2e8ff;line-height:1.6}
 .gradient{background:linear-gradient(90deg,#45d6ff,#b58aff);
- -webkit-background-clip:text;background-clip:text;color:transparent}
+-webkit-background-clip:text;background-clip:text;color:transparent}
 .section{margin:28px 0}
 .section h2{margin-bottom:8px}
 .muted{color:var(--muted);font-size:14px;line-height:1.6}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 .card{background:var(--panel);border:1px solid var(--border);
- border-radius:18px;padding:18px;min-width:0}
-.gameicon{font-size:34px;width:58px;height:58px;
- display:grid;place-items:center;border-radius:17px;
- background:var(--panel2);margin-bottom:13px}
+border-radius:18px;padding:18px;min-width:0}
+.gameicon{font-size:24px;font-weight:900;width:58px;height:58px;
+display:grid;place-items:center;border-radius:17px;
+background:var(--panel2);color:var(--blue);margin-bottom:13px}
 .card h3{margin:0 0 8px}
 .card p{font-size:13px;color:var(--muted);min-height:35px;line-height:1.5}
 .primary,.play{border:0;border-radius:11px;padding:12px 16px;
- background:linear-gradient(100deg,#367aff,#8955ee);
- color:white;font-weight:bold}
+background:linear-gradient(100deg,#367aff,#8955ee);
+color:white;font-weight:bold}
 .play{width:100%}
 .statsgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .stat{text-align:center;background:var(--panel);border:1px solid var(--border);
- border-radius:15px;padding:15px 5px}
+border-radius:15px;padding:15px 5px}
 .stat strong{display:block;font-size:25px;color:var(--blue)}
 .stat span{font-size:12px;color:var(--muted)}
 .profile{display:flex;align-items:center;gap:14px}
-.avatar{font-size:35px;width:65px;height:65px;display:grid;
- place-items:center;background:var(--panel2);border-radius:18px}
+.avatar{font-size:26px;font-weight:900;width:65px;height:65px;display:grid;
+place-items:center;background:var(--panel2);color:var(--purple);border-radius:18px}
 .profile input{width:100%;max-width:230px}
 input,select{padding:11px;border-radius:10px;border:1px solid var(--border);
- background:var(--panel2);color:var(--text);max-width:100%}
+background:var(--panel2);color:var(--text);max-width:100%}
 .progress{height:10px;background:var(--panel2);border-radius:20px;overflow:hidden}
 .progress div{height:100%;width:0;background:linear-gradient(90deg,#42c9ff,#a66bff)}
 .badges{display:flex;gap:9px;flex-wrap:wrap}
 .badgeitem{background:var(--panel2);border:1px solid var(--border);
- border-radius:12px;padding:10px;font-size:13px}
+border-radius:12px;padding:10px;font-size:13px}
 .badgeitem.locked{opacity:.35;filter:grayscale(1)}
 .challenge{background:linear-gradient(120deg,#172e52,#35234e);
- border:1px solid #3d4771;border-radius:18px;padding:20px}
+border:1px solid #3d4771;border-radius:18px;padding:20px}
 .challenge p{color:#d2d9f3}
 #gameScreen{display:none;padding:25px 0 45px}
 .panel{max-width:590px;margin:auto;padding:19px;
- background:var(--panel);border:1px solid var(--border);
- border-radius:22px}
+background:var(--panel);border:1px solid var(--border);
+border-radius:22px}
 .back{background:var(--panel2);color:var(--text);
- border:1px solid var(--border);border-radius:10px;padding:10px 13px}
+border:1px solid var(--border);border-radius:10px;padding:10px 13px}
 .gameTitle{text-align:center;margin:19px 0 5px}
 .sub{text-align:center;color:var(--muted);font-size:13px}
 .modes{display:flex;gap:9px;margin:18px 0}
 .modes button{flex:1;padding:11px 5px;border:1px solid var(--border);
- background:var(--panel2);color:var(--text);border-radius:10px}
+background:var(--panel2);color:var(--text);border-radius:10px}
 .modes button.active{background:#376ce9;color:white}
 .settings{display:flex;gap:9px;justify-content:center;
- align-items:center;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+align-items:center;flex-wrap:wrap;font-size:13px;color:var(--muted)}
 .status{text-align:center;color:var(--blue);font-weight:bold;
- min-height:25px;margin:17px 0}
+min-height:25px;margin:17px 0}
 .score{text-align:center;color:var(--muted);font-size:13px;margin:12px}
 .result{text-align:center;font-size:20px;font-weight:900;
- min-height:28px;margin:15px 0}
+min-height:28px;margin:15px 0}
 .actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
 .actions button{border:0;border-radius:10px;padding:12px 16px;font-weight:bold}
 .restart{background:linear-gradient(100deg,#367aff,#8955ee);color:white}
 .secondary{background:var(--panel2);color:var(--text)}
 .xoBoard{display:grid;grid-template-columns:repeat(3,1fr);
- gap:9px;width:min(100%,340px);margin:auto}
+gap:9px;width:min(100%,340px);margin:auto}
 .xoCell{aspect-ratio:1;border:1px solid var(--border);
- border-radius:15px;background:var(--panel2);
- font-size:clamp(42px,12vw,65px);font-weight:900;color:var(--blue)}
+border-radius:15px;background:var(--panel2);
+font-size:clamp(42px,12vw,65px);font-weight:900;color:var(--blue)}
 .xoCell.o{color:var(--purple)}
 .c4Board{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;
- background:#315fe1;padding:8px;border-radius:14px;
- width:100%;max-width:420px;margin:auto}
+background:#315fe1;padding:8px;border-radius:14px;
+width:100%;max-width:420px;margin:auto}
 .c4Cell{aspect-ratio:1;border:0;border-radius:50%;
- background:#dfe6ff;padding:0}
+background:#dfe6ff;padding:0}
 .c4Cell.x{background:#ffd04c}
 .c4Cell.o{background:#ff6489}
 .dotsBoard{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));
- grid-template-rows:repeat(7,minmax(0,1fr));
- width:min(100%,390px);aspect-ratio:1;margin:15px auto}
+grid-template-rows:repeat(7,minmax(0,1fr));
+width:min(100%,390px);aspect-ratio:1;margin:15px auto}
 .dotCell{min-width:0;min-height:0;display:grid;place-items:center}
 .dot{width:11px;height:11px;border-radius:50%;
- background:var(--text);z-index:2}
+background:var(--text);z-index:2}
 .edge{border:0;border-radius:5px;background:#3a4660;
- padding:0;min-width:0;min-height:0}
+padding:0;min-width:0;min-height:0}
 .edge.h{width:100%;height:15px;min-height:15px}
 .edge.v{width:15px;min-width:15px;height:100%}
 .edge.x{background:#42c9ff}
 .edge.o{background:#a66bff}
 .boxCell{display:grid;place-items:center;border-radius:4px;
- font-size:clamp(13px,4vw,22px);font-weight:900}
+font-size:clamp(13px,4vw,22px);font-weight:900}
 .boxCell.x{background:#42c9ff35;color:#42c9ff}
 .boxCell.o{background:#a66bff35;color:#a66bff}
+.memBoard{display:grid;grid-template-columns:repeat(4,1fr);
+gap:10px;width:min(100%,360px);margin:auto}
+.memCard{aspect-ratio:1;border:1px solid var(--border);
+border-radius:14px;background:var(--panel2);color:var(--text);
+font-size:clamp(18px,5vw,26px);font-weight:900;padding:0;transition:.15s}
+.memCard.open{background:#1d2e54;border-color:var(--blue);color:var(--blue)}
+.memCard.matched.x{background:#42c9ff26;border-color:var(--blue);color:var(--blue)}
+.memCard.matched.o{background:#a66bff26;border-color:var(--purple);color:var(--purple)}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}
 .conf{position:absolute;top:-15px;width:9px;height:14px;
- animation:fall 2.2s linear forwards}
+animation:fall 2.2s linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.1}}
 @keyframes pop{50%{transform:scale(1.2)}}
 .pop{animation:pop .4s ease}
 .recent{padding:10px 0;border-bottom:1px solid var(--border);
- font-size:13px;color:var(--muted)}
+font-size:13px;color:var(--muted)}
 footer{text-align:center;color:var(--muted);padding:28px;font-size:12px}
 @media(max-width:650px){
- .grid{grid-template-columns:1fr}
- .statsgrid{grid-template-columns:repeat(2,1fr)}
- .hero{padding:35px 16px}
+.grid{grid-template-columns:1fr}
+.statsgrid{grid-template-columns:repeat(2,1fr)}
+.hero{padding:35px 16px}
 }
+.xoCell.win,.c4Cell.win{box-shadow:0 0 0 3px var(--green),0 0 18px var(--green);transform:scale(1.06);z-index:2}
+.modal{position:fixed;inset:0;background:#00000099;display:none;place-items:center;padding:16px;z-index:30}
+.modalBox{width:100%;max-width:380px;background:var(--panel);border:1px solid var(--border);border-radius:20px;padding:22px}
+.avatarGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0}
+.avatarOpt{padding:10px;border-radius:12px;border:1px solid var(--border);background:var(--panel2);font-size:22px}
+.avatarOpt.active{border-color:var(--blue);background:#376ce935}
+.danger{background:#e53935;color:white;border:0;border-radius:10px;padding:11px 15px;font-weight:bold;margin-top:12px}
 </style>
 </head>
 <body>
 <div id="confetti"></div>
-
 <header>
- <div class="nav">
-  <div class="logo">✕ <span>XO</span> ARENA</div>
-  <div class="navright">
-   <button class="smallbtn" onclick="toggleTheme()">◐</button>
-   <button class="smallbtn" onclick="showSettings()">⚙</button>
-  </div>
- </div>
+<div class="nav">
+<div class="logo"><span>XO</span> ARENA</div>
+<div class="navright">
+<button class="smallbtn" id="themeBtn" onclick="toggleTheme()">Theme</button>
+<button class="smallbtn" id="settingsBtn" onclick="showSettings()">Settings</button>
+</div>
+</div>
 </header>
-
 <main class="container" id="homeScreen">
- <section class="hero">
-  <small>ULTIMATE GAMING EXPERIENCE</small>
-  <h1>Welcome to <span class="gradient">XO Arena</span></h1>
-  <p>Play. Compete. Level up. Become a champion.</p>
-  <button class="primary" onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">Explore Games ↓</button>
- </section>
-
- <section class="section card">
-  <div class="profile">
-   <div class="avatar" id="avatarDisplay">🎮</div>
-   <div style="flex:1;min-width:0">
-    <h3 id="profileName">Player</h3>
-    <p class="muted" id="levelText">Level 1 · Beginner</p>
-    <div class="progress"><div id="xpBar"></div></div>
-    <p class="muted" id="xpText">0 / 100 XP</p>
-   </div>
-  </div>
-  <button class="smallbtn" style="margin-top:12px" onclick="editProfile()">✏ Edit Profile</button>
- </section>
-
- <section class="section" id="games">
-  <h2>🎮 Game Arena</h2>
-  <p class="muted">Choose your game and challenge the AI or a friend.</p>
-  <div class="grid">
-   <article class="card">
-    <div class="gameicon">⭕</div>
-    <h3>Tic Tac Toe</h3>
-    <p>The classic X and O battle.</p>
-    <button class="play" onclick="openGame('xo')">Play Now</button>
-   </article>
-   <article class="card">
-    <div class="gameicon">🔴</div>
-    <h3>Connect Four</h3>
-    <p>Connect four pieces in a row.</p>
-    <button class="play" onclick="openGame('c4')">Play Now</button>
-   </article>
-   <article class="card">
-    <div class="gameicon">🔲</div>
-    <h3>Dots and Boxes</h3>
-    <p>Draw lines and capture boxes.</p>
-    <button class="play" onclick="openGame('dots')">Play Now</button>
-   </article>
-  </div>
- </section>
-
- <section class="section">
-  <h2>📊 Your Statistics</h2>
-  <div class="statsgrid">
-   <div class="stat"><strong id="wins">0</strong><span>Wins</span></div>
-   <div class="stat"><strong id="losses">0</strong><span>Losses</span></div>
-   <div class="stat"><strong id="draws">0</strong><span>Draws</span></div>
-   <div class="stat"><strong id="matches">0</strong><span>Matches</span></div>
-  </div>
- </section>
-
- <section class="section challenge">
-  <h2>🎯 Daily Challenge</h2>
-  <p>Complete 3 matches today and earn 50 bonus XP!</p>
-  <div class="progress"><div id="questBar"></div></div>
-  <p id="questText">0 / 3 matches completed today</p>
- </section>
-
- <section class="section card">
-  <h2>🏆 Achievements</h2>
-  <div class="badges" id="badges"></div>
- </section>
-
- <section class="section card">
-  <h2>🕹 Recent Matches</h2>
-  <div id="recentList" class="muted">No matches yet. Play your first game!</div>
- </section>
-
- <section class="section card">
-  <h2>🌐 Online Multiplayer</h2>
-  <p class="muted">Private rooms and online matchmaking are planned for a future update.</p>
-  <span class="muted">COMING SOON</span>
- </section>
+<section class="hero">
+<small>ULTIMATE GAMING EXPERIENCE</small>
+<h1>Welcome to <span class="gradient">XO Arena</span></h1>
+<p>Play. Compete. Level up. Become a champion.</p>
+<button class="primary" onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">Explore Games ↓</button>
+</section>
+<section class="section card">
+<div class="profile">
+<div class="avatar" id="avatarDisplay">P1</div>
+<div style="flex:1;min-width:0">
+<h3 id="profileName">Player</h3>
+<p class="muted" id="levelText">Level 1 Beginner</p>
+<div class="progress"><div id="xpBar"></div></div>
+<p class="muted" id="xpText">0/100 XP</p>
+</div>
+</div>
+<button class="smallbtn" style="margin-top:12px" onclick="editProfile()">Edit Profile</button>
+</section>
+<section class="section" id="games">
+<h2>Game Arena</h2>
+<p class="muted">Choose your game and challenge the AI or a friend.</p>
+<div class="grid">
+<article class="card">
+<div class="gameicon">❌</div>
+<h3>Tic Tac Toe</h3>
+<p>The classic X and O battle.</p>
+<button class="play" onclick="openGame('xo')">Play Now</button>
+</article>
+<article class="card">
+<div class="gameicon">🔴</div>
+<h3>Connect Four</h3>
+<p>Connect four pieces in a row.</p>
+<button class="play" onclick="openGame('c4')">Play Now</button>
+</article>
+<article class="card">
+<div class="gameicon">⬜</div>
+<h3>Dots and Boxes</h3>
+<p>Draw lines and capture boxes.</p>
+<button class="play" onclick="openGame('dots')">Play Now</button>
+</article>
+<article class="card">
+<div class="gameicon">🃏</div>
+<h3>Memory Match</h3>
+<p>Flip cards and match all 8 pairs.</p>
+<button class="play" onclick="openGame('memory')">Play Now</button>
+</article>
+</div>
+</section>
+<section class="section">
+<h2>Your Statistics</h2>
+<div class="statsgrid">
+<div class="stat"><strong id="wins">0</strong><span>Wins</span></div>
+<div class="stat"><strong id="losses">0</strong><span>Losses</span></div>
+<div class="stat"><strong id="draws">0</strong><span>Draws</span></div>
+<div class="stat"><strong id="matches">0</strong><span>Matches</span></div>
+</div>
+</section>
+<section class="section challenge">
+<h2>Daily Challenge</h2>
+<p>Complete 3 matches today and earn 50 bonus XP!</p>
+<div class="progress"><div id="questBar"></div></div>
+<p id="questText">0 / 3 matches completed today</p>
+</section>
+<section class="section card">
+<h2>Achievements</h2>
+<div class="badges" id="badges"></div>
+</section>
+<section class="section card">
+<h2>Recent Matches</h2>
+<div id="recentList" class="muted">No matches yet. Play your first game!</div>
+</section>
+<section class="section card">
+<h2>Online Multiplayer</h2>
+<p class="muted">Private rooms and online matchmaking are planned for a future update.</p>
+<span class="muted">COMING SOON</span>
+</section>
 </main>
-
 <section class="container" id="gameScreen">
- <div class="panel">
-  <button class="back" onclick="goHome()">← Home</button>
-  <h1 class="gameTitle" id="gameTitle">Tic Tac Toe</h1>
-  <p class="sub">Choose how you want to play</p>
-  <div class="modes">
-   <button id="aiButton" class="active" onclick="setMode('ai')">🤖 Play vs AI</button>
-   <button id="twoButton" onclick="setMode('two')">👥 2 Players</button>
-  </div>
-  <div class="settings" id="difficultyBox">
-   <label>AI Difficulty</label>
-   <select id="difficulty" onchange="restartGame()">
-    <option value="easy">🟢 Easy</option>
-    <option value="medium" selected>🟡 Medium</option>
-    <option value="hard">🔴 Hard</option>
-   </select>
-  </div>
-  <div class="score" id="score"></div>
-  <div class="status" id="status"></div>
-  <div id="board"></div>
-  <div class="result" id="result"></div>
-  <div class="actions">
-   <button class="restart" onclick="restartGame()">↻ New Match</button>
-   <button class="secondary" onclick="goHome()">Home</button>
-  </div>
- </div>
+<div class="panel">
+<button class="back" onclick="goHome()">← Home</button>
+<h1 class="gameTitle" id="gameTitle">Tic Tac Toe</h1>
+<p class="sub">Choose how you want to play</p>
+<div class="modes">
+<button id="aiButton" class="active" onclick="setMode('ai')">Play vs AI</button>
+<button id="twoButton" onclick="setMode('two')">2 Players</button>
+</div>
+<div class="settings" id="difficultyBox">
+<label for="difficulty">AI Difficulty</label>
+<select id="difficulty" onchange="restartGame()">
+<option value="easy">🟢 Easy</option>
+<option value="medium" selected>🟡 Medium</option>
+<option value="hard">🔴 Hard</option>
+</select>
+</div>
+<div class="score" id="score"></div>
+<div class="status" id="status"></div>
+<div id="board"></div>
+<div class="result" id="result"></div>
+<div class="actions">
+<button class="restart" onclick="restartGame()">New Match</button>
+<button class="secondary" onclick="goHome()">Home</button>
+</div>
+</div>
 </section>
-
 <section class="container" id="settingsScreen" style="display:none;padding:25px 0">
- <div class="card">
-  <button class="back" onclick="goHome()">← Home</button>
-  <h2>⚙ Settings</h2>
-  <p><label><input type="checkbox" id="soundToggle" checked> Sound effects</label></p>
-  <p><label><input type="checkbox" id="vibrateToggle" checked> Vibration</label></p>
-  <p><label>Language (selector only for now)<br>
-   <select id="language">
-    <option value="en">🇬🇧 English</option>
-    <option value="hi">🇮🇳 हिन्दी</option>
-    <option value="es">🇪🇸 Español</option>
-    <option value="fr">🇫🇷 Français</option>
-    <option value="de">🇩🇪 Deutsch</option>
-    <option value="ja">🇯🇵 日本語</option>
-   </select>
-  </label></p>
-  <p class="muted">Your progress is saved locally on this device.</p>
- </div>
+<div class="card">
+<button class="back" onclick="goHome()">← Home</button>
+<h2>Settings</h2>
+<p><label><input type="checkbox" id="soundToggle" checked> <span id="soundLabel">Sound effects</span></label></p>
+<p><label><input type="checkbox" id="vibrateToggle" checked> <span id="vibrateLabel">Vibration</span></label></p>
+<p><label><span id="langLabel">Language</span><br>
+<select id="language">
+<option value="en">🇬🇧 English</option>
+<option value="hi">🇮🇳 हिन्दी</option>
+<option value="es">🇪🇸 Español</option>
+<option value="fr">🇫🇷 Français</option>
+<option value="de">🇩🇪 Deutsch</option>
+<option value="ja">🇯🇵 日本語</option>
+</select>
+</label></p>
+<p class="muted">Your progress is saved locally on this device.</p>
+<button class="danger" onclick="resetProgress()">Reset All Data</button>
+</div>
 </section>
 
-<footer>XO Arena Ultimate · Version 1.3</footer>
-
+<div class="modal" id="profileModal">
+<div class="modalBox">
+<h3 style="margin-top:0">Edit Profile</h3>
+<input type="text" id="nameInput" maxlength="18" placeholder="Player Name" style="width:100%">
+<div class="avatarGrid" id="avatarGrid"></div>
+<div class="actions" style="justify-content:flex-end">
+<button class="secondary" onclick="closeProfile()">Cancel</button>
+<button class="restart" onclick="saveProfile()">Save</button>
+</div>
+</div>
+</div>
+<footer>XO Arena Ultimate Version 1.4</footer>
 <script>
 const $=id=>document.getElementById(id);
-  const translations = {
-en: {
+const translations={
+en:{
 welcome:"Welcome to",
 tagline:"Play. Compete. Level up. Become a champion.",
 explore:"Explore Games",
@@ -322,8 +342,7 @@ easy:"Easy",
 medium:"Medium",
 hard:"Hard"
 },
-
-hi: {
+hi:{
 welcome:"आपका स्वागत है",
 tagline:"खेलें। मुकाबला करें। आगे बढ़ें। चैंपियन बनें।",
 explore:"गेम देखें",
@@ -358,8 +377,7 @@ easy:"आसान",
 medium:"मध्यम",
 hard:"कठिन"
 },
-
-es: {
+es:{
 welcome:"Bienvenido a",
 tagline:"Juega. Compite. Sube de nivel. Sé campeón.",
 explore:"Explorar juegos",
@@ -394,8 +412,7 @@ easy:"Fácil",
 medium:"Medio",
 hard:"Difícil"
 },
-
-fr: {
+fr:{
 welcome:"Bienvenue sur",
 tagline:"Jouez. Rivalisez. Progressez. Devenez champion.",
 explore:"Explorer les jeux",
@@ -422,16 +439,15 @@ yourTurn:"À vous de jouer (X)",
 aiTurn:"Tour de l'IA (O)",
 thinking:"L'IA réfléchit...",
 playerTurn:"Tour du joueur",
-youWin:"VOUS AVEZ GAGNÉ !",
-aiWins:"L'IA A GAGNÉ !",
-draw:"Match nul !",
+youWin:"VOUS AVEZ GAGNÉ!",
+aiWins:"L'IA A GAGNÉ!",
+draw:"Match nul!",
 difficulty:"Difficulté de l'IA",
 easy:"Facile",
 medium:"Moyen",
 hard:"Difficile"
 },
-
-de: {
+de:{
 welcome:"Willkommen bei",
 tagline:"Spiele. Kämpfe. Steige auf. Werde Champion.",
 explore:"Spiele entdecken",
@@ -466,8 +482,7 @@ easy:"Einfach",
 medium:"Mittel",
 hard:"Schwer"
 },
-
-ja: {
+ja:{
 welcome:"ようこそ",
 tagline:"プレイ。対戦。レベルアップ。チャンピオンになろう。",
 explore:"ゲームを見る",
@@ -494,528 +509,726 @@ yourTurn:"あなたの番 (X)",
 aiTurn:"AIの番 (O)",
 thinking:"AIが考えています...",
 playerTurn:"プレイヤーの番",
-youWin:"あなたの勝利！",
-aiWins:"AIの勝利！",
-draw:"引き分け！",
+youWin:"あなたの勝利!",
+aiWins:"AIの勝利!",
+draw:"引き分け!",
 difficulty:"AIの難易度",
 easy:"簡単",
 medium:"普通",
 hard:"難しい"
 }
 };
-const KEY="xoArenaUltimate13";
+const KEY="xoArenaUltimate_14";
 const fresh=()=>({
- name:"Player",avatar:"🎮",xp:0,wins:0,losses:0,draws:0,matches:0,
- sound:true,vibrate:true,theme:"dark",language:"en",recent:[],
- questDate:new Date().toDateString(),quest:0,questClaimed:false,
- achievements:[],playedGames:[]
+name:"Player",avatar:"P1",xp:0,wins:0,losses:0,draws:0,matches:0,
+sound:true,vibrate:true,theme:"dark",language:"en",recent:[],
+questDate:new Date().toDateString(),quest:0,questClaimed:false,
+achievements:[],playedGames:[]
 });
 let data;
 try{data={...fresh(),...JSON.parse(localStorage.getItem(KEY)||"{}")}}
 catch(e){data=fresh()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
-  function t(key){
- return translations[data.language]?.[key] || translations.en[key] || key;
-  }
+function t(key){
+return translations[data.language]?.[key]||translations.en[key]||key;
+}
 let game="xo",mode="ai",difficulty="medium",turn="X",over=false,aiBusy=false;
-let xo=[],c4=[],hEdges=[],vEdges=[],boxes=[],aiTimer=null;
+let xo=[],c4=[],hEdges=[],vEdges=[],boxes=[];
+let memCards=[],memFlipped=[],memOwner=[],memSeen={},memLock=false;
+let aiTimer=null,memTimer=null;
 let roundX=0,roundO=0;
+let winCells=[];
+let selectedAvatar=data.avatar||"P1";
 const achievementList=[
- ["first","First Victory","Win your first match","🏆"],
- ["five","Getting Started","Play 5 matches","⭐"],
- ["ten","Veteran","Play 10 matches","🎖️"],
- ["perfect","Unbeatable","Win 5 matches","👑"],
- ["allgames","Game Explorer","Play all three games","🌍"]
+["first","First Victory","Win your first match","[1]"],
+["five","Getting Started","Play 5 matches","[5]"],
+["ten","Veteran","Play 10 matches","[10]"],
+["perfect","Unbeatable","Win 5 matches","[W5]"],
+["allgames","Game Explorer","Play all four games","[ALL]"]
 ];
 let playedGames=Array.isArray(data.playedGames)?data.playedGames:[];
 
-  function applyLanguage(){
- const set=(id,key)=>{
-  const el=$(id);
-  if(el)el.textContent=t(key);
- };
-
- const gameNames={xo:"Tic Tac Toe",c4:"Connect Four",dots:"Dots and Boxes"};
- $("gameTitle").textContent=gameNames[game]||"XO Arena";
-
- const statKeys=["wins","losses","draws","matches"];
- document.querySelectorAll(".statsgrid .stat span").forEach((el,i)=>{
-  if(statKeys[i])el.textContent=t(statKeys[i]);
- });
-
- document.querySelector(".hero h1").innerHTML=
-  t("welcome")+" <span class='gradient'>XO Arena</span>";
-
- document.querySelector(".hero p").textContent=t("tagline");
-
- document.querySelector(".hero .primary").textContent=t("explore");
-
- document.querySelector("#games h2").textContent="🎮 "+t("arena");
-
- document.querySelector("#games > .muted").textContent=t("choose");
-
- document.querySelectorAll(".play").forEach(b=>{
-  b.textContent=t("play");
- });
-
- const challengeHeading=document.querySelector(".challenge h2");
- if(challengeHeading)challengeHeading.textContent="🎯 "+t("challenge");
- const badgesHeading=$("badges")?.parentElement?.querySelector("h2");
- if(badgesHeading)badgesHeading.textContent="🏆 "+t("achievements");
- const recentHeading=$("recentList")?.parentElement?.querySelector("h2");
- if(recentHeading)recentHeading.textContent="🕹 "+t("recent");
- const sections=document.querySelectorAll("#homeScreen .section");
- const onlineHeading=sections.length?sections[sections.length-1].querySelector("h2"):null;
- if(onlineHeading)onlineHeading.textContent="🌐 "+t("online");
-
- $("aiButton").textContent="🤖 Play vs AI";
- $("twoButton").textContent="👥 2 Players";
-
- $("difficulty").options[0].text="🟢 "+t("easy");
- $("difficulty").options[1].text="🟡 "+t("medium");
- $("difficulty").options[2].text="🔴 "+t("hard");
-
- document.querySelectorAll(".back").forEach(b=>{
-  b.textContent="← "+t("home");
- });
-
- document.querySelectorAll(".restart").forEach(b=>{
-  b.textContent="↻ "+t("newMatch");
- });
-
- render();
-  }
+function applyLanguage(){
+const set=(id,key)=>{
+const el=$(id);
+if(el)el.textContent=t(key);
+};
+const gameNames={
+xo:"Tic Tac Toe",
+c4:"Connect Four",
+dots:"Dots and Boxes",
+memory:"Memory Match"
+};
+$("gameTitle").textContent=gameNames[game]||"XO Arena";
+const statKeys=["wins","losses","draws","matches"];
+document.querySelectorAll(".statsgrid .stat span").forEach((el,i)=>{
+if(statKeys[i])el.textContent=t(statKeys[i]);
+});
+document.querySelector(".hero h1").innerHTML=
+t("welcome")+" <span class='gradient'>XO Arena</span>";
+document.querySelector(".hero p").textContent=t("tagline");
+document.querySelector(".hero .primary").textContent=t("explore")+" ↓";
+document.querySelector("#games h2").textContent=t("arena");
+document.querySelector("#games > .muted").textContent=t("choose");
+document.querySelectorAll(".play").forEach(b=>{
+b.textContent=t("play");
+});
+const challengeHeading=document.querySelector(".challenge h2");
+if(challengeHeading)challengeHeading.textContent=t("challenge");
+const badgesHeading=$("badges")?.parentElement?.querySelector("h2");
+if(badgesHeading)badgesHeading.textContent=t("achievements");
+const recentHeading=$("recentList")?.parentElement?.querySelector("h2");
+if(recentHeading)recentHeading.textContent=t("recent");
+const sections=document.querySelectorAll("#homeScreen .section");
+const onlineHeading=sections.length?sections[sections.length-1].querySelector("h2"):null;
+if(onlineHeading)onlineHeading.textContent=t("online");
+$("aiButton").textContent="Play vs AI";
+$("twoButton").textContent="2 Players";
+const diffLabel=document.querySelector("label[for='difficulty']");
+if(diffLabel)diffLabel.textContent=t("difficulty");
+$("difficulty").options[0].text="🟢 "+t("easy");
+$("difficulty").options[1].text="🟡 "+t("medium");
+$("difficulty").options[2].text="🔴 "+t("hard");
+document.querySelectorAll(".back").forEach(b=>{
+b.textContent="← "+t("home");
+});
+document.querySelectorAll(".restart").forEach(b=>{
+b.textContent=t("newMatch");
+});
+set("settingsBtn","settings");
+set("soundLabel","sound");
+set("vibrateLabel","vibration");
+set("langLabel","language");
+render();
+}
 function refreshDailyQuest(){
- const today=new Date().toDateString();
- if(data.questDate!==today){
-  data.questDate=today;data.quest=0;data.questClaimed=false;save();
- }
+const today=new Date().toDateString();
+if(data.questDate!==today){
+data.questDate=today;data.quest=0;data.questClaimed=false;save();
 }
+}
+
 function updateHome(){
- refreshDailyQuest();
- $("profileName").textContent=data.name;
- $("avatarDisplay").textContent=data.avatar;
- const level=Math.floor(data.xp/100)+1;
- const progress=data.xp%100;
- $("levelText").textContent="Level "+level+" · "+(level<3?"Beginner":level<6?"Pro Player":"Champion");
- $("xpBar").style.width=progress+"%";
- $("xpText").textContent=progress+" / 100 XP · "+data.xp+" total XP";
- $("wins").textContent=data.wins;$("losses").textContent=data.losses;
- $("draws").textContent=data.draws;$("matches").textContent=data.matches;
- $("questBar").style.width=(Math.min(data.quest,3)/3*100)+"%";
- $("questText").textContent=data.quest>=3?"Challenge completed! 🎉":data.quest+" / 3 matches completed today";
- $("badges").innerHTML="";
- achievementList.forEach(a=>{
-  const unlocked=data.achievements.includes(a[0]);
-  const el=document.createElement("div");
-  el.className="badgeitem "+(unlocked?"":"locked");
-  el.textContent=a[3]+" "+a[1]+(unlocked?" ✓":" 🔒");
-  el.title=a[2];$("badges").appendChild(el);
- });
- $("recentList").innerHTML="";
- if(!data.recent.length)$("recentList").textContent="No matches yet. Play your first game!";
- data.recent.slice(0,6).forEach(m=>{
-  const el=document.createElement("div");el.className="recent";
-  el.textContent=m; $("recentList").appendChild(el);
- });
+refreshDailyQuest();
+$("profileName").textContent=data.name;
+$("avatarDisplay").textContent=data.avatar||"P1";
+const level=Math.floor(data.xp/100)+1;
+const progress=data.xp%100;
+$("levelText").textContent="Level "+level+" "+(level<3?"Beginner":level<6?"Pro Player":"Champion");
+$("xpBar").style.width=progress+"%";
+$("xpText").textContent=progress+" / 100 XP ("+data.xp+" total XP)";
+$("wins").textContent=data.wins;
+$("losses").textContent=data.losses;
+$("draws").textContent=data.draws;
+$("matches").textContent=data.matches;
+$("questBar").style.width=(Math.min(data.quest,3)/3*100)+"%";
+$("questText").textContent=data.quest>=3?"Challenge completed!":data.quest+" / 3 matches completed today";
+$("badges").innerHTML="";
+achievementList.forEach(a=>{
+const unlocked=data.achievements.includes(a[0]);
+const el=document.createElement("div");
+el.className="badgeitem "+(unlocked?"":"locked");
+el.textContent=a[3]+" "+a[1];
+el.title=a[2];
+$("badges").appendChild(el);
+});
+$("recentList").innerHTML="";
+if(!data.recent.length){
+$("recentList").textContent="No matches yet. Play your first game!";
+return;
 }
+data.recent.slice(0,6).forEach(m=>{
+const el=document.createElement("div");
+el.className="recent";
+el.textContent=m;
+$("recentList").appendChild(el);
+});
+}
+
 function addXP(n){data.xp+=n;save();updateHome()}
 function unlock(id){
- if(!data.achievements.includes(id)){
-  data.achievements.push(id);save();
- }
+if(!data.achievements.includes(id)){
+data.achievements.push(id);save();
 }
+}
+
+const avatarChoices=["😎","🔥","⚡","👑","🎯","🚀","🎮","🏆","🦁","🐉"];
 function editProfile(){
- const name=prompt("Choose your player name:",data.name);
- if(name&&name.trim())data.name=name.trim().slice(0,18);
- const avatars=["🎮","😎","👑","🐯","🐉","⚽","🤖","🦊","🚀","⭐"];
- const choice=prompt("Choose avatar number:\n"+avatars.map((a,i)=>(i+1)+". "+a).join("\n"),"1");
- if(choice&&avatars[Number(choice)-1])data.avatar=avatars[Number(choice)-1];
- save();updateHome();
-applyLanguage();
+$("nameInput").value=data.name;
+selectedAvatar=data.avatar||"😎";
+renderAvatarGrid();
+$("profileModal").style.display="grid";
 }
+function renderAvatarGrid(){
+const grid=$("avatarGrid");
+grid.innerHTML="";
+avatarChoices.forEach(av=>{
+const btn=document.createElement("button");
+btn.className="avatarOpt"+(selectedAvatar===av?" active":"");
+btn.textContent=av;
+btn.onclick=()=>{selectedAvatar=av;renderAvatarGrid();};
+grid.appendChild(btn);
+});
+}
+function closeProfile(){
+$("profileModal").style.display="none";
+}
+function saveProfile(){
+const val=$("nameInput").value.trim();
+if(val)data.name=val.slice(0,18);
+data.avatar=selectedAvatar;
+save();updateHome();closeProfile();
+}
+function resetProgress(){
+if(confirm("Reset all stats, XP, and achievements?")){
+localStorage.removeItem(KEY);
+data=fresh();
+save();updateHome();goHome();
+}
+}
+
 function toggleTheme(){
- data.theme=data.theme==="dark"?"light":"dark";
- document.body.classList.toggle("light",data.theme==="light");save();
+data.theme=data.theme==="dark"?"light":"dark";
+document.body.classList.toggle("light",data.theme==="light");save();
 }
+
 function showSettings(){
- $("homeScreen").style.display="none";
- $("gameScreen").style.display="none";
- $("settingsScreen").style.display="block";
- $("soundToggle").checked=data.sound;
- $("vibrateToggle").checked=data.vibrate;
- $("language").value=data.language;
- window.scrollTo(0,0);
+$("homeScreen").style.display="none";
+$("gameScreen").style.display="none";
+$("settingsScreen").style.display="block";
+$("soundToggle").checked=data.sound;
+$("vibrateToggle").checked=data.vibrate;
+$("language").value=data.language;
+window.scrollTo(0,0);
 }
+
 function goHome(){
- clearTimeout(aiTimer);
- $("gameScreen").style.display="none";
- $("settingsScreen").style.display="none";
- $("homeScreen").style.display="block";
- updateHome();window.scrollTo(0,0);
+clearTimeout(aiTimer);
+clearTimeout(memTimer);
+$("gameScreen").style.display="none";
+$("settingsScreen").style.display="none";
+$("homeScreen").style.display="block";
+updateHome();window.scrollTo(0,0);
 }
+
 $("soundToggle").onchange=e=>{data.sound=e.target.checked;save()};
 $("vibrateToggle").onchange=e=>{data.vibrate=e.target.checked;save()};
 $("language").onchange=e=>{
- data.language=e.target.value;
- save();
- updateHome();
- applyLanguage();
+data.language=e.target.value;
+save();
+updateHome();
+applyLanguage();
 };
 
 function sound(type){
- if(!data.sound)return;
- try{
-  const ctx=new (window.AudioContext||window.webkitAudioContext)();
-  const osc=ctx.createOscillator(),gain=ctx.createGain();
-  osc.connect(gain);gain.connect(ctx.destination);
-  osc.frequency.value=type==="win"?660:type==="draw"?330:440;
-  gain.gain.setValueAtTime(.08,ctx.currentTime);
-  gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.18);
-  osc.start();osc.stop(ctx.currentTime+.18);
-  setTimeout(()=>ctx.close(),300);
- }catch(e){}
-}
-function vibrate(type){
- if(!data.vibrate||!navigator.vibrate)return;
- navigator.vibrate(type==="win"?[130,70,130,70,250]:type==="draw"?90:25);
-}
-function confetti(){
- const root=$("confetti");root.innerHTML="";
- for(let i=0;i<65;i++){
-  const el=document.createElement("i");el.className="conf";
-  el.style.left=Math.random()*100+"%";
-  el.style.background=["#42c9ff","#a66bff","#ffd04c","#39d9a0","#ff6489"][i%5];
-  el.style.animationDelay=Math.random()*.7+"s";
-  root.appendChild(el);
- }
- setTimeout(()=>root.innerHTML="",3000);
-}
-function openGame(which){
- game=which;mode="ai";
- $("homeScreen").style.display="none";$("settingsScreen").style.display="none";
- $("gameScreen").style.display="block";
- $("gameTitle").textContent=game==="xo"?"Tic Tac Toe":game==="c4"?"Connect Four":"Dots and Boxes";
- $("aiButton").classList.add("active");$("twoButton").classList.remove("active");
- $("difficultyBox").style.display="flex";
- window.scrollTo(0,0);restartGame();
-}
-function setMode(value){
- mode=value;
- $("aiButton").classList.toggle("active",mode==="ai");
- $("twoButton").classList.toggle("active",mode==="two");
- $("difficultyBox").style.display=mode==="ai"?"flex":"none";
- restartGame();
-}
-function restartGame(){
- clearTimeout(aiTimer);turn="X";over=false;aiBusy=false;
- roundX=0;roundO=0;
- if(game==="xo")xo=Array(9).fill("");
- if(game==="c4")c4=Array.from({length:6},()=>Array(7).fill(""));
- if(game==="dots"){
-  hEdges=Array.from({length:4},()=>Array(3).fill(""));
-  vEdges=Array.from({length:3},()=>Array(4).fill(""));
-  boxes=Array.from({length:3},()=>Array(3).fill(""));
- }
- $("result").textContent="";difficulty=$("difficulty").value;render();
-}
-function updateInfo(){
- $("status").textContent=over?"Match finished":aiBusy?"AI is thinking...":
- mode==="ai"?(turn==="X"?"Your turn (X)":"AI's turn (O)"):"Player "+turn+"'s turn";
- $("score").textContent="X: "+roundX+"   ·   O: "+roundO+
- (game==="dots"?"   ·   Boxes: "+(roundX+roundO)+"/9":"");
-}
-function render(){
- updateInfo();
- if(game==="xo")renderXO();
- if(game==="c4")renderC4();
- if(game==="dots")renderDots();
-}
-function switchTurn(){
- turn=turn==="X"?"O":"X";render();
- if(mode==="ai"&&turn==="O"&&!over)runAI();
-}
-function finish(result){
- if(over)return;
- over=true;
- if(result==="draw"){
-  data.draws++;$("result").textContent="🤝 It's a draw!";
-  sound("draw");vibrate("draw");
- }else{
-  if(result==="X"){
-   roundX++;
-   if(mode==="ai"){data.wins++;$("result").textContent="🏆 YOU WIN!";}
-   else{$("result").textContent="🏆 PLAYER X WINS!";data.wins++}
-   addXP(25);sound("win");vibrate("win");confetti();
-   unlock("first");
-  }else{
-   roundO++;
-   if(mode==="ai"){$("result").textContent="🤖 AI WINS!";data.losses++}
-   else{$("result").textContent="🏆 PLAYER O WINS!";data.wins++}
-   sound("move");
-  }
- }
- data.matches++;
- if(!Array.isArray(data.playedGames))data.playedGames=[];
- if(!data.playedGames.includes(game))data.playedGames.push(game);
- playedGames=data.playedGames;
- if(data.questDate!==new Date().toDateString()){
-  data.questDate=new Date().toDateString();data.quest=0;data.questClaimed=false;
- }
- data.quest=Math.min(3,data.quest+1);
- if(data.quest===3&&!data.questClaimed){
-  data.questClaimed=true;data.xp+=50;
-  $("result").textContent+=" · 🎁 +50 Quest XP!";
- }
- data.recent.unshift((game==="xo"?"Tic Tac Toe":game==="c4"?"Connect Four":"Dots and Boxes")+
- " · "+(result==="draw"?"Draw":result==="X"?(mode==="ai"?"You won":"Player X won"):(mode==="ai"?"AI won":"Player O won")));
- data.recent=data.recent.slice(0,10);
- if(data.matches>=5)unlock("five");
- if(data.matches>=10)unlock("ten");
- if(data.wins>=5)unlock("perfect");
- if(["xo","c4","dots"].every(g=>playedGames.includes(g)))unlock("allgames");
- save();updateHome();
- $("result").classList.remove("pop");void $("result").offsetWidth;$("result").classList.add("pop");
- render();
+if(!data.sound)return;
+try{
+const ctx=new(window.AudioContext||window.webkitAudioContext)();
+const osc=ctx.createOscillator(),gain=ctx.createGain();
+osc.connect(gain);gain.connect(ctx.destination);
+osc.frequency.value=type==="win"?660:type==="draw"?330:440;
+gain.gain.setValueAtTime(.08,ctx.currentTime);
+gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.18);
+osc.start();osc.stop(ctx.currentTime+.18);
+setTimeout(()=>ctx.close(),300);
+}catch(e){}
 }
 
-/* TIC TAC TOE */
-function xoWinner(b){
- const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
- for(const [a,c,d] of lines)if(b[a]&&b[a]===b[c]&&b[a]===b[d])return b[a];
- return b.every(Boolean)?"draw":null;
+function vibrate(type){
+if(!data.vibrate||!navigator.vibrate)return;
+navigator.vibrate(type==="win"?[130,70,130,70,250]:type==="draw"?90:25);
 }
+
+function confetti(){
+const root=$("confetti");root.innerHTML="";
+for(let i=0;i<65;i++){
+const el=document.createElement("i");el.className="conf";
+el.style.left=Math.random()*100+"%";
+el.style.background=["#42c9ff","#a66bff","#ffd04c","#39d9a0","#ff6489"][i%5];
+el.style.animationDelay=Math.random()*.7+"s";
+root.appendChild(el);
+}
+setTimeout(()=>root.innerHTML="",3000);
+}
+
+function openGame(which){
+game=which;mode="ai";
+$("homeScreen").style.display="none";
+$("settingsScreen").style.display="none";
+$("gameScreen").style.display="block";
+const names={xo:"Tic Tac Toe",c4:"Connect Four",dots:"Dots and Boxes",memory:"Memory Match"};
+$("gameTitle").textContent=names[game]||"XO Arena";
+$("aiButton").classList.add("active");
+$("twoButton").classList.remove("active");
+$("difficultyBox").style.display="flex";
+window.scrollTo(0,0);restartGame();
+}
+
+function setMode(value){
+mode=value;
+$("aiButton").classList.toggle("active",mode==="ai");
+$("twoButton").classList.toggle("active",mode==="two");
+$("difficultyBox").style.display=mode==="ai"?"flex":"none";
+restartGame();
+}
+
+function initMemory(){
+const
+  syms=["⚽","🔥","⚡","👑","🎯","🚀","🏆","💎"];
+const deck=[...syms,...syms];
+for(let i=deck.length-1;i>0;i--){
+const j=Math.floor(Math.random()*(i+1));
+[deck[i],deck[j]]=[deck[j],deck[i]];
+}
+memCards=deck.map((sym,idx)=>({id:idx,sym,open:false,matched:false}));
+memFlipped=[];
+memOwner=Array(16).fill("");
+memSeen={};
+memLock=false;
+}
+
+function restartGame(){
+clearTimeout(aiTimer);clearTimeout(memTimer);
+turn="X";over=false;aiBusy=false;
+roundX=0;roundO=0;winCells=[];
+if(game==="xo")xo=Array(9).fill("");
+if(game==="c4")c4=Array.from({length:6},()=>Array(7).fill(""));
+if(game==="dots"){
+hEdges=Array.from({length:4},()=>Array(3).fill(""));
+vEdges=Array.from({length:3},()=>Array(4).fill(""));
+boxes=Array.from({length:3},()=>Array(3).fill(""));
+}
+if(game==="memory")initMemory();
+$("result").textContent="";
+difficulty=$("difficulty").value;
+render();
+}
+
+function updateInfo(){
+$("status").textContent=over?"Match finished":aiBusy?t("thinking"):
+mode==="ai"?(turn==="X"?t("yourTurn"):t("aiTurn")):"Player "+turn+"'s turn";
+$("score").textContent=
+"X: "+roundX+" | O: "+roundO+
+(game==="dots"?" | Boxes: "+(roundX+roundO)+"/9":"")+
+(game==="memory"?" | Pairs: "+(roundX+roundO)+"/8":"");
+}
+
+function render(){
+updateInfo();
+if(game==="xo")renderXO();
+if(game==="c4")renderC4();
+if(game==="dots")renderDots();
+if(game==="memory")renderMemory();
+}
+
+function switchTurn(){
+turn=turn==="X"?"O":"X";render();
+if(mode==="ai"&&turn==="O"&&!over)runAI();
+}
+
+function finish(result){
+if(over)return;
+over=true;
+if(result==="draw"){
+if(mode==="ai")data.draws++;
+$("result").textContent=t("draw");
+sound("draw");vibrate("draw");
+}else if(result==="X"){
+roundX++;
+if(mode==="ai"){data.wins++;$("result").textContent=t("youWin");addXP(25);}
+else{$("result").textContent="PLAYER X WINS!";addXP(10);}
+sound("win");vibrate("win");confetti();unlock("first");
+}else{
+roundO++;
+if(mode==="ai"){data.losses++;$("result").textContent=t("aiWins");sound("draw");vibrate("draw");}
+else{$("result").textContent="PLAYER O WINS!";addXP(10);sound("win");vibrate("win");confetti();}
+}
+if(mode==="ai")data.matches++;
+if(!Array.isArray(data.playedGames))data.playedGames=[];
+if(!data.playedGames.includes(game))data.playedGames.push(game);
+playedGames=data.playedGames;
+const today=new Date().toDateString();
+if(data.questDate!==today){
+data.questDate=today;data.quest=0;data.questClaimed=false;
+}
+data.quest=Math.min(3,data.quest+1);
+if(data.quest===3&&!data.questClaimed){
+data.questClaimed=true;data.xp+=50;
+$("result").textContent+=" +50 Quest XP!";
+}
+const gameLabel={xo:"Tic Tac Toe",c4:"Connect Four",dots:"Dots and Boxes",memory:"Memory Match"}[game]||game;
+const outcomeLabel=result==="draw"?"Draw":result==="X"?(mode==="ai"?"You won":"Player X won"):(mode==="ai"?"AI won":"Player O won");
+data.recent.unshift(gameLabel+" - "+outcomeLabel);
+data.recent=data.recent.slice(0,10);
+if(data.matches>=5)unlock("five");
+if(data.matches>=10)unlock("ten");
+if(data.wins>=5)unlock("perfect");
+if(["xo","c4","dots","memory"].every(g=>playedGames.includes(g)))unlock("allgames");
+save();updateHome();
+$("result").classList.remove("pop");void $("result").offsetWidth;$("result").classList.add("pop");
+render();
+}
+  /* TIC TAC TOE */
+function xoWinner(b,record=false){
+const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+for(const [a,c,d] of lines){
+if(b[a]&&b[a]===b[c]&&b[a]===b[d]){
+if(record)winCells=[a,c,d];
+return b[a];
+}
+}
+return b.every(Boolean)?"draw":null;
+}
+
 function renderXO(){
- const
-board=document.createElement("div");board.className="xoBoard";
- xo.forEach((v,i)=>{
-  const b=document.createElement("button");b.className="xoCell "+(v==="O"?"o":"");
-  b.textContent=v;b.disabled=!!v||over||aiBusy;
-  b.onclick=()=>{if(over||aiBusy||xo[i])return;
-   xo[i]=turn;const w=xoWinner(xo);if(w)finish(w);else switchTurn()};
-  board.appendChild(b);
- });
- $("board").replaceChildren(board);
+const board=document.createElement("div");board.className="xoBoard";
+xo.forEach((v,i)=>{
+const b=document.createElement("button");
+b.className="xoCell "+(v==="O"?"o ":"")+(winCells.includes(i)?"win":"");
+b.textContent=v;b.disabled=!!v||over||aiBusy;
+b.onclick=()=>{
+if(over||aiBusy||xo[i])return;
+xo[i]=turn;
+sound("move");vibrate("move");
+const w=xoWinner(xo,true);if(w)finish(w);else switchTurn();
+};
+board.appendChild(b);
+});
+$("board").replaceChildren(board);
 }
+
 function xoMini(b,depth,max){
- const w=xoWinner(b);
- if(w==="O")return 10-depth;if(w==="X")return depth-10;if(w==="draw")return 0;
- let best=max?-Infinity:Infinity;
- for(let i=0;i<9;i++)if(!b[i]){
-  b[i]=max?"O":"X";const val=xoMini(b,depth+1,!max);b[i]="";
-  best=max?Math.max(best,val):Math.min(best,val);
- }
- return best;
+const w=xoWinner(b);
+if(w==="O")return 10-depth;
+if(w==="X")return depth-10;
+if(w==="draw")return 0;
+let best=max?-Infinity:Infinity;
+for(let i=0;i<9;i++)if(!b[i]){
+b[i]=max?"O":"X";
+const val=xoMini(b,depth+1,!max);
+b[i]="";
+best=max?Math.max(best,val):Math.min(best,val);
 }
+return best;
+}
+
 function chooseXO(){
- const empty=xo.map((v,i)=>v?null:i).filter(v=>v!==null);
- if(!empty.length)return;
- if(difficulty==="easy")return empty[Math.floor(Math.random()*empty.length)];
- if(difficulty==="medium"){
-  for(const p of ["O","X"])for(const i of empty){
-   xo[i]=p;const w=xoWinner(xo);xo[i]="";if(w===p)return i;
-  }
-  if(!xo[4])return 4;
-  const corners=[0,2,6,8].filter(i=>!xo[i]);
-  return corners.length?corners[Math.floor(Math.random()*corners.length)]:empty[0];
- }
- let best=-Infinity,choice=empty[0];
- for(const i of empty){xo[i]="O";const val=xoMini(xo,0,false);xo[i]="";
-  if(val>best){best=val;choice=i}}
- return choice;
+const empty=xo.map((v,i)=>v?null:i).filter(v=>v!==null);
+if(!empty.length)return;
+if(difficulty==="easy")return empty[Math.floor(Math.random()*empty.length)];
+if(difficulty==="medium"){
+for(const p of ["O","X"])for(const i of empty){
+xo[i]=p;const w=xoWinner(xo);xo[i]="";if(w===p)return i;
+}
+if(!xo[4])return 4;
+const corners=[0,2,6,8].filter(i=>!xo[i]);
+return corners.length?corners[Math.floor(Math.random()*corners.length)]:empty[0];
+}
+let best=-Infinity,choice=empty[0];
+for(const i of empty){
+xo[i]="O";const val=xoMini(xo,0,false);xo[i]="";
+if(val>best){best=val;choice=i;}
+}
+return choice;
 }
 
 /* CONNECT FOUR */
-function c4Winner(b){
- for(let r=0;r<6;r++)for(let c=0;c<7;c++){
-  const p=b[r][c];if(!p)continue;
-  for(const [dr,dc] of [[0,1],[1,0],[1,1],[1,-1]]){
-   let ok=true;
-   for(let k=1;k<4;k++){
-    const rr=r+dr*k,cc=c+dc*k;
-    if(rr<0||rr>=6||cc<0||cc>=7||b[rr][cc]!==p){ok=false;break}
-   }
-   if(ok)return p;
-  }
- }
- return b.every(row=>row.every(Boolean))?"draw":null;
-}
-function drop(b,c,p){
- for(let r=5;r>=0;r--)if(!b[r][c]){b[r][c]=p;return r}
- return -1;
-}
 function renderC4(){
- const board=document.createElement("div");board.className="c4Board";
- for(let r=0;r<6;r++)for(let c=0;c<7;c++){
-  const b=document.createElement("button");
-  b.className="c4Cell "+(c4[r][c]==="X"?"x":c4[r][c]==="O"?"o":"");
-  b.disabled=over||aiBusy||!!c4[0][c];
-  b.onclick=()=>playC4(c);board.appendChild(b);
- }
- $("board").replaceChildren(board);
+const board=document.createElement("div");board.className="c4Board";
+for(let r=0;r<6;r++)for(let c=0;c<7;c++){
+const b=document.createElement("button");
+b.className="c4Cell"+(c4[r][c]==="X"?" x":c4[r][c]==="O"?" o":"");
+b.disabled=over||aiBusy||!!c4[0][c];
+b.onclick=()=>playC4(c);
+board.appendChild(b);
 }
+$("board").replaceChildren(board);
+}
+
 function playC4(c){
- if(over||aiBusy||c4[0][c])return;
- drop(c4,c,turn);const w=c4Winner(c4);
- if(w)finish(w);else switchTurn();
+if(over||aiBusy||c4[0][c])return;
+drop(c4,c,turn);
+const w=c4Winner(c4);if(w)finish(w);else switchTurn();
 }
+
+function drop(b,c,p){
+for(let r=5;r>=0;r--)if(!b[r][c]){b[r][c]=p;return r;}
+return -1;
+}
+
+function renderC4(){
+const board=document.createElement("div");board.className="c4Board";
+for(let r=0;r<6;r++)for(let c=0;c<7;c++){
+const b=document.createElement("button");
+b.className="c4Cell"+(c4[r][c]==="X"?" x":c4[r][c]==="O"?" o":"");
+b.disabled=over||aiBusy||!!c4[0][c];
+b.onclick=()=>playC4(c);
+board.appendChild(b);
+}
+$("board").replaceChildren(board);
+}
+
+function playC4(c){
+if(over||aiBusy||c4[0][c])return;
+drop(c4,c,turn);
+const w=c4Winner(c4);if(w)finish(w);else switchTurn();
+}
+
 function c4Eval(b){
- let s=0;
- for(let r=0;r<6;r++)if(b[r][3]==="O")s+=4;
- for(let r=0;r<6;r++)for(let c=0;c<7;c++)for(const [dr,dc] of [[0,1],[1,0],[1,1],[1,-1]]){
-  const line=[];
-  for(let k=0;k<4;k++){
-   const rr=r+dr*k,cc=c+dc*k;
-   if(rr<0||rr>=6||cc<0||cc>=7){line.length=0;break}
-   line.push(b[rr][cc]);
-  }
-  if(line.length!==4)continue;
-  const a=line.filter(x=>x==="O").length,x=line.filter(x=>x==="X").length;
-  const e=4-a-x;if(a&&x)continue;
-  if(a===3&&e===1)s+=90;if(a===2&&e===2)s+=12;
-  if(x===3&&e===1)s-=110;if(x===2&&e===2)s-=10;
- }
- return s;
+let s=0;
+for(let r=0;r<6;r++){
+if(b[r][3]==="O")s+=4;
+else if(b[r][3]==="X")s-=4;
 }
+for(let r=0;r<6;r++)for(let c=0;c<7;c++)for(const [dr,dc] of [[0,1],[1,0],[1,1],[1,-1]]){
+const line=[];
+for(let k=0;k<4;k++){
+const rr=r+dr*k,cc=c+dc*k;
+if(rr<0||rr>=6||cc<0||cc>=7){line.length=0;break;}
+line.push(b[rr][cc]);
+}
+if(line.length!==4)continue;
+const a=line.filter(x=>x==="O").length,x=line.filter(x=>x==="X").length;
+const e=4-a-x;
+if(a&&x)continue;
+if(a===3&&e===1)s+=90;if(a===2&&e===2)s+=12;
+if(x===3&&e===1)s-=110;if(x===2&&e===2)s-=10;
+}
+return s;
+}
+
 function c4Search(b,d,alpha,beta,max){
- const w=c4Winner(b);if(w==="O")return 100000+d;if(w==="X")return -100000-d;
- if(w==="draw")return 0;if(!d)return c4Eval(b);
- const cols=[3,2,4,1,5,0,6].filter(c=>!b[0][c]);
- let best=max?-Infinity:Infinity;
- for(const c of cols){
-  const copy=b.map(row=>row.slice());drop(copy,c,max?"O":"X");
-  const val=c4Search(copy,d-1,alpha,beta,!max);
-  if(max){best=Math.max(best,val);alpha=Math.max(alpha,best)}
-  else{best=Math.min(best,val);beta=Math.min(beta,best)}
-  if(beta<=alpha)break;
- }
- return best;
+const w=c4Winner(b);
+if(w==="O")return 100000+d;
+if(w==="X")return -100000-d;
+if(w==="draw")return 0;
+if(!d)return c4Eval(b);
+const cols=[3,2,4,1,5,0,6].filter(c=>!b[0][c]);
+let best=max?-Infinity:Infinity;
+for(const c of cols){
+const copy=b.map(row=>row.slice());drop(copy,c,max?"O":"X");
+const val=c4Search(copy,d-1,alpha,beta,!max);
+if(max){best=Math.max(best,val);alpha=Math.max(alpha,best);}
+else{best=Math.min(best,val);beta=Math.min(beta,best);}
+if(beta<=alpha)break;
 }
+return best;
+}
+
 function chooseC4(){
- const cols=[3,2,4,1,5,0,6].filter(c=>!c4[0][c]);if(!cols.length)return;
- if(difficulty==="easy")return cols[Math.floor(Math.random()*cols.length)];
- for(const p of ["O","X"])for(const c of cols){
-  const b=c4.map(row=>row.slice());drop(b,c,p);if(c4Winner(b)===p)return c;
- }
- if(difficulty==="medium"){
-  return cols.map(c=>{const b=c4.map(row=>row.slice());drop(b,c,"O");return {c,s:c4Eval(b)}})
-   .sort((a,b)=>b.s-a.s)[0].c;
- }
- let best=-Infinity,choice=cols[0];
- for(const c of cols){
-  const b=c4.map(row=>row.slice());drop(b,c,"O");
-  const val=c4Search(b,4,-Infinity,Infinity,false);
-  if(val>best){best=val;choice=c}
- }
- return choice;
+const cols=[3,2,4,1,5,0,6].filter(c=>!c4[0][c]);
+if(!cols.length)return;
+if(difficulty==="easy")return cols[Math.floor(Math.random()*cols.length)];
+for(const p of ["O","X"])for(const c of cols){
+const b=c4.map(row=>row.slice());drop(b,c,p);if(c4Winner(b)===p)return c;
+}
+if(difficulty==="medium"){
+return cols.map(c=>{
+const b=c4.map(row=>row.slice());drop(b,c,"O");
+return{c,s:c4Eval(b)};
+}).sort((a,b)=>b.s-a.s)[0].c;
+}
+let best=-Infinity,choice=cols[0];
+for(const c of cols){
+const b=c4.map(row=>row.slice());drop(b,c,"O");
+const val=c4Search(b,4,-Infinity,Infinity,false);
+if(val>best){best=val;choice=c;}
+}
+return choice;
 }
 
 /* DOTS AND BOXES */
 function edgeGet(t,r,c){return t==="h"?hEdges[r][c]:vEdges[r][c]}
 function edgeSet(t,r,c,p){if(t==="h")hEdges[r][c]=p;else vEdges[r][c]=p}
-function boxEdges(r,c){return [["h",r,c],["h",r+1,c],["v",r,c],["v",r,c+1]]}
+function boxEdges(r,c){return[["h",r,c],["h",r+1,c],["v",r,c],["v",r,c+1]]}
 function adjacent(t,r,c){
- if(t==="h"){const a=[];if(r>0)a.push([r-1,c]);if(r<3)a.push([r,c]);return a}
- const a=[];if(c>0)a.push([r,c-1]);if(c<3)a.push([r,c]);return a;
+if(t==="h"){const a=[];if(r>0)a.push([r-1,c]);if(r<3)a.push([r,c]);return a;}
+const a=[];if(c>0)a.push([r,c-1]);if(c<3)a.push([r,c]);return a;
 }
 function boxCount(){
- let n=0;for(let r=0;r<3;r++)for(let c=0;c<3;c++)if(boxes[r][c])n++;return n;
+let n=0;for(let r=0;r<3;r++)for(let c=0;c<3;c++)if(boxes[r][c])n++;return n;
 }
 function allEdges(){
- const a=[];
- for(let r=0;r<4;r++)for(let c=0;c<3;c++)if(!hEdges[r][c])a.push(["h",r,c]);
- for(let r=0;r<3;r++)for(let c=0;c<4;c++)if(!vEdges[r][c])a.push(["v",r,c]);
- return a;
+const a=[];
+for(let r=0;r<4;r++)for(let c=0;c<3;c++)if(!hEdges[r][c])a.push(["h",r,c]);
+for(let r=0;r<3;r++)for(let c=0;c<4;c++)if(!vEdges[r][c])a.push(["v",r,c]);
+return a;
 }
 function edgeDanger(t,r,c){
- let max=0;
- for(const [br,bc] of adjacent(t,r,c)){
-  if(boxes[br][bc])continue;
-  const n=boxEdges(br,bc).filter(([et,er,ec])=>edgeGet(et,er,ec)).length;
-  max=Math.max(max,n);
- }
- return max;
+let max=0;
+for(const [br,bc] of adjacent(t,r,c)){
+if(boxes[br][bc])continue;
+const n=boxEdges(br,bc).filter(([et,er,ec])=>edgeGet(et,er,ec)).length;
+max=Math.max(max,n);
+}
+return max;
 }
 function playDots(t,r,c,p=turn){
- if(over||aiBusy||edgeGet(t,r,c))return;
- edgeSet(t,r,c,p);let gained=0;
- for(const [br,bc] of adjacent(t,r,c)){
-  if(!boxes[br][bc]&&boxEdges(br,bc).every(([et,er,ec])=>edgeGet(et,er,ec))){
-   boxes[br][bc]=p;gained++;
-  }
- }
- if(p==="X")roundX+=gained;else roundO+=gained;
- if(boxCount()===9){
-  finish(roundX===roundO?"draw":roundX>roundO?"X":"O");return;
- }
- if(!gained)switchTurn();else render();
+if(over||aiBusy||edgeGet(t,r,c))return;
+edgeSet(t,r,c,p);let gained=0;
+for(const [br,bc] of adjacent(t,r,c)){
+if(!boxes[br][bc]&&boxEdges(br,bc).every(([et,er,ec])=>edgeGet(et,er,ec))){
+boxes[br][bc]=p;gained++;
+}
+}
+if(gained){
+if(p==="X")roundX+=gained;else roundO+=gained;
+if(boxCount()===9){
+finish(roundX===roundO?"draw":roundX>roundO?"X":"O");
+return;
+}
+sound("move");render();
+if(mode==="ai"&&turn==="O"&&!over)runAI();
+}else{
+switchTurn();
+}
 }
 function renderDots(){
- const board=document.createElement("div");board.className="dotsBoard";
- for(let r=0;r<7;r++)for(let c=0;c<7;c++){
-  const item=document.createElement("div");item.className="dotCell";
-  if(r%2===0&&c%2===0){
-   const dot=document.createElement("div");dot.className="dot";item.appendChild(dot);
-  }else if(r%2===0){
-   const rr=r/2,cc=(c-1)/2,b=document.createElement("button");
-   b.className="edge h "+(hEdges[rr][cc]==="X"?"x":hEdges[rr][cc]==="O"?"o":"");
-   b.disabled=over||aiBusy||!!hEdges[rr][cc];
-   b.setAttribute("aria-label","Horizontal line");
-   b.onclick=()=>playDots("h",rr,cc);item.appendChild(b);
-  }else if(c%2===0){
-   const rr=(r-1)/2,cc=c/2,b=document.createElement("button");
-   b.className="edge v "+(vEdges[rr][cc]==="X"?"x":vEdges[rr][cc]==="O"?"o":"");
-   b.disabled=over||aiBusy||!!vEdges[rr][cc];
-   b.setAttribute("aria-label","Vertical line");
-   b.onclick=()=>playDots("v",rr,cc);item.appendChild(b);
-  }else{
-   const rr=(r-1)/2,cc=(c-1)/2;
-   item.className="dotCell boxCell "+(boxes[rr][cc]==="X"?"x":boxes[rr][cc]==="O"?"o":"");
-   item.textContent=boxes[rr][cc]||"";
-  }
-  board.appendChild(item);
- }
- $("board").replaceChildren(board);
+const board=document.createElement("div");board.className="dotsBoard";
+for(let r=0;r<7;r++)for(let c=0;c<7;c++){
+const item=document.createElement("div");item.className="dotCell";
+if(r%2===0&&c%2===0){
+const dot=document.createElement("div");dot.className="dot";item.appendChild(dot);
+}else if(r%2===0){
+const rr=r/2,cc=(c-1)/2;
+const b=document.createElement("button");
+b.className="edge h "+(hEdges[rr][cc]==="X"?"x":hEdges[rr][cc]==="O"?"o":"");
+b.disabled=over||aiBusy||!!hEdges[rr][cc];
+b.setAttribute("aria-label","Horizontal line");
+b.onclick=()=>playDots("h",rr,cc);item.appendChild(b);
+}else if(c%2===0){
+const rr=(r-1)/2,cc=c/2;
+const b=document.createElement("button");
+b.className="edge v "+(vEdges[rr][cc]==="X"?"x":vEdges[rr][cc]==="O"?"o":"");
+b.disabled=over||aiBusy||!!vEdges[rr][cc];
+b.setAttribute("aria-label","Vertical line");
+b.onclick=()=>playDots("v",rr,cc);item.appendChild(b);
+}else{
+const rr=(r-1)/2,cc=(c-1)/2;
+item.className="dotCell boxCell "+(boxes[rr][cc]==="X"?"x":boxes[rr][cc]==="O"?"o":"");
+item.textContent=boxes[rr][cc]||"";
+}
+board.appendChild(item);
+}
+$("board").replaceChildren(board);
 }
 function chooseDots(){
- const free=allEdges();if(!free.length)return;
- const scoring=free.filter(([t,r,c])=>adjacent(t,r,c).some(([br,bc])=>
-  !boxes[br][bc]&&boxEdges(br,bc).filter(([et,er,ec])=>edgeGet(et,er,ec)).length===3));
- if(scoring.length)return scoring[Math.floor(Math.random()*scoring.length)];
- if(difficulty==="easy")return free[Math.floor(Math.random()*free.length)];
- const safe=free.filter(([t,r,c])=>edgeDanger(t,r,c)<2);
- if(safe.length)return safe[Math.floor(Math.random()*safe.length)];
- if(difficulty==="medium")return free[Math.floor(Math.random()*free.length)];
- let best=Infinity,choices=[];
- for(const e of free){
-  const danger=edgeDanger(...e);
-  if(danger<best){best=danger;choices=[e]}
-  else if(danger===best)choices.push(e);
- }
- return choices[Math.floor(Math.random()*choices.length)];
+const free=allEdges();if(!free.length)return;
+const scoring=free.filter(([t,r,c])=>adjacent(t,r,c).some(([br,bc])=>
+!boxes[br][bc]&&boxEdges(br,bc).filter(([et,er,ec])=>edgeGet(et,er,ec)).length===3));
+if(scoring.length)return scoring[Math.floor(Math.random()*scoring.length)];
+if(difficulty==="easy")return free[Math.floor(Math.random()*free.length)];
+const safe=free.filter(([t,r,c])=>edgeDanger(t,r,c)<2);
+if(safe.length)return safe[Math.floor(Math.random()*safe.length)];
+if(difficulty==="medium")return free[Math.floor(Math.random()*free.length)];
+let best=Infinity,choices=[];
+for(const e of free){
+const danger=edgeDanger(...e);
+if(danger<best){best=danger;choices=[e];}
+else if(danger===best)choices.push(e);
+}
+return choices[Math.floor(Math.random()*choices.length)];
+}
+
+/* MEMORY MATCH (4x4) */
+function renderMemory(){
+const board=document.createElement("div");board.className="memBoard";
+memCards.forEach((card,i)=>{
+const b=document.createElement("button");
+const show=card.open||card.matched;
+b.className="memCard"+
+(card.open?" open":"")+
+(card.matched?" matched "+(memOwner[i]==="O"?"o":"x"):"");
+b.textContent=show?card.sym:"?";
+b.disabled=over||aiBusy||memLock||card.matched||card.open;
+b.onclick=()=>flipMemory(i);
+board.appendChild(b);
+});
+$("board").replaceChildren(board);
+}
+
+function flipMemory(idx){
+if(over||memLock)return;
+const card=memCards[idx];
+if(!card||card.open||card.matched)return;
+card.open=true;
+memSeen[card.sym]=memSeen[card.sym]||new Set();
+memSeen[card.sym].add(idx);
+memFlipped.push(idx);
+sound("move");vibrate("move");
+renderMemory();
+
+if(memFlipped.length<2)return;
+memLock=true;
+const [a,b]=memFlipped;
+const cardA=memCards[a],cardB=memCards[b];
+
+if(cardA.sym===cardB.sym){
+memTimer=setTimeout(()=>{
+cardA.matched=true;cardB.matched=true;
+cardA.open=false;cardB.open=false;
+memOwner[a]=turn;memOwner[b]=turn;
+memFlipped=[];memLock=false;
+if(turn==="X")roundX++;else roundO++;
+if(roundX+roundO===8){
+finish(roundX===roundO?"draw":roundX>roundO?"X":"O");
+return;
+}
+render();
+if(mode==="ai"&&turn==="O"&&!over)runAI();
+},260);
+}else{
+memTimer=setTimeout(()=>{
+cardA.open=false;cardB.open=false;
+memFlipped=[];memLock=false;
+switchTurn();
+},650);
+}
+}
+
+function chooseMemory(){
+const unmatched=memCards.map((c,i)=>!c.matched&&!c.open?i:-1).filter(i=>i>=0);
+if(!unmatched.length)return;
+if(difficulty==="easy")return unmatched[Math.floor(Math.random()*unmatched.length)];
+
+const rememberProb=difficulty==="hard"?1:0.55;
+for(const sym of Object.keys(memSeen)){
+const known=[...memSeen[sym]].filter(i=>!memCards[i].matched&&!memCards[i].open);
+if(known.length>=2&&Math.random()<rememberProb)return known[0];
+if(memFlipped.length===1){
+const firstSym=memCards[memFlipped[0]].sym;
+if(sym===firstSym&&known.length>=1&&Math.random()<rememberProb)return known[0];
+}
+}
+return unmatched[Math.floor(Math.random()*unmatched.length)];
 }
 
 /* AI */
 function runAI(){
- if(over||mode!=="ai")return;
- aiBusy=true;render();
- aiTimer=setTimeout(()=>{
-  if(over||mode!=="ai")return;
-  aiBusy=false;
-  if(game==="xo"){
-   const i=chooseXO();if(i===undefined)return;
-   xo[i]="O";const w=xoWinner(xo);if(w)finish(w);else switchTurn();
-  }else if(game==="c4"){
-   const c=chooseC4();if(c===undefined)return;
-   drop(c4,c,"O");const w=c4Winner(c4);if(w)finish(w);else switchTurn();
-  }else{
-   const e=chooseDots();if(!e)return;
-   playDots(e[0],e[1],e[2],"O");
-   if(!over&&mode==="ai"&&turn==="O")runAI();
-  }
- },400);
+if(over||mode!=="ai")return;
+aiBusy=true;render();
+aiTimer=setTimeout(()=>{
+if(over||mode!=="ai")return;
+aiBusy=false;
+if(game==="xo"){
+const i=chooseXO();if(i===undefined)return;
+xo[i]="O";sound("move");const w=xoWinner(xo,true);if(w)finish(w);else switchTurn();
+}else if(game==="c4"){
+const c=chooseC4();if(c===undefined)return;
+drop(c4,c,"O");sound("move");const w=c4Winner(c4,true);if(w)finish(w);else switchTurn();
+}else if(game==="dots"){
+const e=chooseDots();if(!e)return;
+playDots(e[0],e[1],e[2],"O");
+}else if(game==="memory"){
+const idx=chooseMemory();if(idx===undefined)return;
+flipMemory(idx);
+if(turn==="O"&&!over&&!memLock)runAI();
 }
+},400);
+}
+
 document.body.classList.toggle("light",data.theme==="light");
+applyLanguage();
 updateHome();
 </script>
 </body>
