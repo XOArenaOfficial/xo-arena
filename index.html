@@ -933,22 +933,24 @@ return choice;
 }
 
 /* CONNECT FOUR */
-function renderC4(){
-const board=document.createElement("div");board.className="c4Board";
+function c4Winner(b,record=false){
 for(let r=0;r<6;r++)for(let c=0;c<7;c++){
-const b=document.createElement("button");
-b.className="c4Cell"+(c4[r][c]==="X"?" x":c4[r][c]==="O"?" o":"");
-b.disabled=over||aiBusy||!!c4[0][c];
-b.onclick=()=>playC4(c);
-board.appendChild(b);
+const p=b[r][c];if(!p)continue;
+for(const [dr,dc] of [[0,1],[1,0],[1,1],[1,-1]]){
+let ok=true;
+const coords=[[r,c]];
+for(let k=1;k<4;k++){
+const rr=r+dr*k,cc=c+dc*k;
+if(rr<0||rr>=6||cc<0||cc>=7||b[rr][cc]!==p){ok=false;break;}
+coords.push([rr,cc]);
 }
-$("board").replaceChildren(board);
+if(ok){
+if(record)winCells=coords.map(([rr,cc])=>rr+","+cc);
+return p;
 }
-
-function playC4(c){
-if(over||aiBusy||c4[0][c])return;
-drop(c4,c,turn);
-const w=c4Winner(c4);if(w)finish(w);else switchTurn();
+}
+}
+return b.every(row=>row.every(Boolean))?"draw":null;
 }
 
 function drop(b,c,p){
@@ -960,7 +962,8 @@ function renderC4(){
 const board=document.createElement("div");board.className="c4Board";
 for(let r=0;r<6;r++)for(let c=0;c<7;c++){
 const b=document.createElement("button");
-b.className="c4Cell"+(c4[r][c]==="X"?" x":c4[r][c]==="O"?" o":"");
+const isWin=winCells.includes(r+","+c);
+b.className="c4Cell"+(c4[r][c]==="X"?" x":c4[r][c]==="O"?" o":"")+(isWin?" win":"");
 b.disabled=over||aiBusy||!!c4[0][c];
 b.onclick=()=>playC4(c);
 board.appendChild(b);
@@ -971,7 +974,8 @@ $("board").replaceChildren(board);
 function playC4(c){
 if(over||aiBusy||c4[0][c])return;
 drop(c4,c,turn);
-const w=c4Winner(c4);if(w)finish(w);else switchTurn();
+sound("move");vibrate("move");
+const w=c4Winner(c4,true);if(w)finish(w);else switchTurn();
 }
 
 function c4Eval(b){
