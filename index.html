@@ -2,151 +2,196 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#080b18">
 <title>XO Arena Ultimate</title>
 <style>
 :root{
 --bg:#080b18;--panel:#11182b;--panel2:#19233c;
 --text:#f4f6ff;--muted:#929db7;--blue:#42c9ff;
---purple:#a66bff;--border:#27334e;--green:#39d9a0;
+--purple:#a66bff;--border:#27334e;--green:#39d9a0;--gold:#ffd04c;
 }
-*{box-sizing:border-box}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--text);
-font-family:Arial,sans-serif;transition:.2s}
+font-family:Arial,sans-serif;transition:background .2s,color .2s}
 body.light{--bg:#f4f6ff;--panel:#fff;--panel2:#edf0ff;
---text:#171c30;--muted:#778096;--border:#e2e6f3}
+--text:#171c30;--muted:#68728c;--border:#dce1f2}
 button,input,select{font:inherit}
-button{cursor:pointer}
-button:disabled{cursor:default;opacity:.7}
-header{height:68px;border-bottom:1px solid var(--border);
-background:var(--panel);position:sticky;top:0;z-index:5}
+button{cursor:pointer;transition:transform .1s,opacity .15s}
+button:active:not(:disabled){transform:scale(.97)}
+button:disabled{cursor:default;opacity:.65}
+header{height:66px;border-bottom:1px solid var(--border);
+background:var(--panel);position:sticky;top:0;z-index:10}
 .nav{max-width:1050px;width:92%;height:100%;margin:auto;
-display:flex;align-items:center;justify-content:space-between}
+display:flex;align-items:center;justify-content:space-between;gap:8px}
 .logo{font-size:22px;font-weight:900;letter-spacing:-1px}
 .logo span{color:var(--blue)}
-.navright{display:flex;gap:8px}
+.navright{display:flex;gap:7px;align-items:center}
 .smallbtn{border:1px solid var(--border);background:var(--panel2);
-color:var(--text);border-radius:10px;padding:9px 12px}
+color:var(--text);border-radius:10px;padding:8px 11px;font-size:13px}
 .container{width:min(1050px,92%);margin:auto}
-.hero{margin:25px 0;padding:42px 20px;border-radius:25px;
+.hero{margin:22px 0;padding:38px 20px;border-radius:24px;
 text-align:center;background:linear-gradient(125deg,#1554b8,#8249dc);
-box-shadow:0 15px 40px #315bdb35}
-.hero small{background:#ffffff25;padding:8px 12px;border-radius:30px}
-.hero h1{font-size:clamp(32px,8vw,54px);margin:22px 0 10px}
-.hero p{color:#e2e8ff;line-height:1.6}
-.gradient{background:linear-gradient(90deg,#45d6ff,#b58aff);
+box-shadow:0 15px 40px #315bdb35;color:#fff}
+.hero small{background:#ffffff25;padding:7px 12px;border-radius:30px;font-weight:bold;letter-spacing:.5px}
+.hero h1{font-size:clamp(30px,8vw,52px);margin:20px 0 10px}
+.hero p{color:#e2e8ff;line-height:1.6;margin-bottom:20px}
+.gradient{background:linear-gradient(90deg,#45d6ff,#ffe082);
 -webkit-background-clip:text;background-clip:text;color:transparent}
-.section{margin:28px 0}
-.section h2{margin-bottom:8px}
+.section{margin:26px 0}
+.section h2{margin:0 0 8px}
 .muted{color:var(--muted);font-size:14px;line-height:1.6}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 .card{background:var(--panel);border:1px solid var(--border);
 border-radius:18px;padding:18px;min-width:0}
-.gameicon{font-size:24px;font-weight:900;width:58px;height:58px;
-display:grid;place-items:center;border-radius:17px;
-background:var(--panel2);color:var(--blue);margin-bottom:13px}
-.card h3{margin:0 0 8px}
-.card p{font-size:13px;color:var(--muted);min-height:35px;line-height:1.5}
+.gameicon{font-size:26px;font-weight:900;width:56px;height:56px;
+display:grid;place-items:center;border-radius:16px;
+background:var(--panel2);color:var(--blue);margin-bottom:12px}
+.card h3{margin:0 0 6px}
+.card p{font-size:13px;color:var(--muted);min-height:36px;line-height:1.5}
 .primary,.play{border:0;border-radius:11px;padding:12px 16px;
 background:linear-gradient(100deg,#367aff,#8955ee);
 color:white;font-weight:bold}
 .play{width:100%}
-.statsgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.statsgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
 .stat{text-align:center;background:var(--panel);border:1px solid var(--border);
-border-radius:15px;padding:15px 5px}
-.stat strong{display:block;font-size:25px;color:var(--blue)}
+border-radius:15px;padding:14px 4px}
+.stat strong{display:block;font-size:23px;color:var(--blue)}
 .stat span{font-size:12px;color:var(--muted)}
 .profile{display:flex;align-items:center;gap:14px}
-.avatar{font-size:26px;font-weight:900;width:65px;height:65px;display:grid;
-place-items:center;background:var(--panel2);color:var(--purple);border-radius:18px}
-.profile input{width:100%;max-width:230px}
+.avatar{font-size:28px;font-weight:900;width:64px;height:64px;display:grid;
+place-items:center;background:var(--panel2);color:var(--purple);border-radius:18px;flex-shrink:0}
+.profileTop{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.coinPill{background:var(--panel2);border:1px solid var(--border);padding:5px 10px;border-radius:20px;font-size:13px;font-weight:bold;color:var(--gold)}
 input,select{padding:11px;border-radius:10px;border:1px solid var(--border);
 background:var(--panel2);color:var(--text);max-width:100%}
-.progress{height:10px;background:var(--panel2);border-radius:20px;overflow:hidden}
-.progress div{height:100%;width:0;background:linear-gradient(90deg,#42c9ff,#a66bff)}
+.progress{height:10px;background:var(--panel2);border-radius:20px;overflow:hidden;margin:6px 0}
+.progress div{height:100%;width:0;background:linear-gradient(90deg,#42c9ff,#a66bff);transition:width .3s ease}
 .badges{display:flex;gap:9px;flex-wrap:wrap}
 .badgeitem{background:var(--panel2);border:1px solid var(--border);
-border-radius:12px;padding:10px;font-size:13px}
-.badgeitem.locked{opacity:.35;filter:grayscale(1)}
+border-radius:12px;padding:9px 11px;font-size:13px}
+.badgeitem.locked{opacity:.38;filter:grayscale(1)}
 .challenge{background:linear-gradient(120deg,#172e52,#35234e);
-border:1px solid #3d4771;border-radius:18px;padding:20px}
+border:1px solid #3d4771;border-radius:18px;padding:20px;color:#fff}
 .challenge p{color:#d2d9f3}
-#gameScreen{display:none;padding:25px 0 45px}
-.panel{max-width:590px;margin:auto;padding:19px;
+#gameScreen{display:none;padding:22px 0 45px}
+.panel{max-width:590px;margin:auto;padding:18px;
 background:var(--panel);border:1px solid var(--border);
 border-radius:22px}
+.topRow{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .back{background:var(--panel2);color:var(--text);
-border:1px solid var(--border);border-radius:10px;padding:10px 13px}
-.gameTitle{text-align:center;margin:19px 0 5px}
-.sub{text-align:center;color:var(--muted);font-size:13px}
-.modes{display:flex;gap:9px;margin:18px 0}
-.modes button{flex:1;padding:11px 5px;border:1px solid var(--border);
-background:var(--panel2);color:var(--text);border-radius:10px}
-.modes button.active{background:#376ce9;color:white}
+border:1px solid var(--border);border-radius:10px;padding:9px 13px}
+.gameTitle{text-align:center;margin:14px 0 4px}
+.sub{text-align:center;color:var(--muted);font-size:13px;margin:0 0 12px}
+.modes{display:flex;gap:8px;margin:14px 0}
+.modes button{flex:1;padding:10px 6px;border:1px solid var(--border);
+background:var(--panel2);color:var(--text);border-radius:10px;font-weight:bold;font-size:13px}
+.modes button.active{background:#376ce9;color:white;border-color:#376ce9}
+.p2Names{display:none;gap:8px;margin:10px 0}
+.p2Names input{flex:1;min-width:0;padding:9px 10px;font-size:13px}
 .settings{display:flex;gap:9px;justify-content:center;
-align-items:center;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+align-items:center;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-bottom:8px}
 .status{text-align:center;color:var(--blue);font-weight:bold;
-min-height:25px;margin:17px 0}
-.score{text-align:center;color:var(--muted);font-size:13px;margin:12px}
+min-height:24px;margin:12px 0}
+.score{text-align:center;color:var(--muted);font-size:13px;margin:8px 0}
 .result{text-align:center;font-size:20px;font-weight:900;
-min-height:28px;margin:15px 0}
-.actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+min-height:28px;margin:14px 0}
+.actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:10px}
 .actions button{border:0;border-radius:10px;padding:12px 16px;font-weight:bold}
 .restart{background:linear-gradient(100deg,#367aff,#8955ee);color:white}
-.secondary{background:var(--panel2);color:var(--text)}
+.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--border)!important}
+
+/* TIC TAC TOE */
 .xoBoard{display:grid;grid-template-columns:repeat(3,1fr);
 gap:9px;width:min(100%,340px);margin:auto}
 .xoCell{aspect-ratio:1;border:1px solid var(--border);
 border-radius:15px;background:var(--panel2);
 font-size:clamp(42px,12vw,65px);font-weight:900;color:var(--blue)}
 .xoCell.o{color:var(--purple)}
+
+/* CONNECT FOUR */
 .c4Board{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;
 background:#315fe1;padding:8px;border-radius:14px;
 width:100%;max-width:420px;margin:auto}
 .c4Cell{aspect-ratio:1;border:0;border-radius:50%;
-background:#dfe6ff;padding:0}
-.c4Cell.x{background:#ffd04c}
-.c4Cell.o{background:#ff6489}
+background:#dfe6ff;padding:0;transition:transform .2s}
+.c4Cell.x{background:#ffd04c;animation:dropIn .22s ease}
+.c4Cell.o{background:#ff6489;animation:dropIn .22s ease}
+@keyframes dropIn{0%{transform:translateY(-18px) scale(.85)}100%{transform:translateY(0) scale(1)}}
+
+/* DOTS AND BOXES */
 .dotsBoard{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));
 grid-template-rows:repeat(7,minmax(0,1fr));
-width:min(100%,390px);aspect-ratio:1;margin:15px auto}
+width:min(100%,380px);aspect-ratio:1;margin:12px auto}
 .dotCell{min-width:0;min-height:0;display:grid;place-items:center}
-.dot{width:11px;height:11px;border-radius:50%;
-background:var(--text);z-index:2}
-.edge{border:0;border-radius:5px;background:#3a4660;
-padding:0;min-width:0;min-height:0}
-.edge.h{width:100%;height:15px;min-height:15px}
-.edge.v{width:15px;min-width:15px;height:100%}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--text);z-index:2}
+.edge{border:0;border-radius:6px;background:#3a4660;
+padding:0;min-width:0;min-height:0;position:relative}
+.edge::after{content:"";position:absolute;inset:-8px}
+.edge.h{width:100%;height:14px}
+.edge.v{width:14px;height:100%}
 .edge.x{background:#42c9ff}
 .edge.o{background:#a66bff}
-.boxCell{display:grid;place-items:center;border-radius:4px;
-font-size:clamp(13px,4vw,22px);font-weight:900}
+.boxCell{display:grid;place-items:center;border-radius:6px;
+font-size:clamp(14px,4vw,22px);font-weight:900}
 .boxCell.x{background:#42c9ff35;color:#42c9ff}
 .boxCell.o{background:#a66bff35;color:#a66bff}
+
+/* MEMORY MATCH */
 .memBoard{display:grid;grid-template-columns:repeat(4,1fr);
-gap:10px;width:min(100%,360px);margin:auto}
+gap:9px;width:min(100%,360px);margin:auto}
 .memCard{aspect-ratio:1;border:1px solid var(--border);
 border-radius:14px;background:var(--panel2);color:var(--text);
-font-size:clamp(18px,5vw,26px);font-weight:900;padding:0;transition:.15s}
-.memCard.open{background:#1d2e54;border-color:var(--blue);color:var(--blue)}
+font-size:clamp(20px,5vw,28px);font-weight:900;padding:0;transition:transform .2s,background .2s}
+.memCard.open{background:#1d2e54;border-color:var(--blue);color:var(--blue);transform:scale(1.03)}
 .memCard.matched.x{background:#42c9ff26;border-color:var(--blue);color:var(--blue)}
 .memCard.matched.o{background:#a66bff26;border-color:var(--purple);color:var(--purple)}
+
+/* NUMBER GUESS DUEL */
+.guessBox{max-width:380px;margin:auto;text-align:center}
+.guessRow{display:flex;gap:8px;justify-content:center;margin:12px 0}
+.guessRow input{width:130px;text-align:center;font-size:20px;font-weight:bold}
+.guessHint{background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:12px;font-size:15px;font-weight:bold;min-height:46px;display:grid;place-items:center}
+.guessLog{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
+.guessChip{background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:4px 8px;font-size:12px;color:var(--muted)}
+
+/* HIGHWAY BIKE RACER */
+.bikeWrap{display:flex;flex-direction:column;align-items:center;gap:10px}
+.bikeHud{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;max-width:380px}
+.hudPill{background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:8px 6px;text-align:center}
+.hudPill strong{display:block;font-size:17px;color:var(--blue)}
+.hudPill span{font-size:11px;color:var(--muted)}
+#bikeCanvas{width:100%;max-width:360px;height:420px;border-radius:18px;border:2px solid var(--border);background:#1b2030;touch-action:none;display:block}
+.steerRow{display:flex;gap:12px;width:100%;max-width:360px}
+.steerBtn{flex:1;padding:14px;border-radius:14px;border:1px solid var(--border);background:var(--panel2);color:var(--text);font-size:20px;font-weight:900}
+.garageTitle{font-size:14px;font-weight:bold;margin:8px 0 4px;width:100%;max-width:360px;display:flex;justify-content:space-between;align-items:center}
+.garageGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;width:100%;max-width:360px}
+.bikeCard{background:var(--panel2);border:1px solid var(--border);border-radius:13px;padding:10px;text-align:left;display:flex;flex-direction:column;gap:4px}
+.bikeCard.equipped{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
+.bikeCardTop{display:flex;justify-content:space-between;align-items:center;font-weight:bold;font-size:13px}
+.bikeCardSub{font-size:11px;color:var(--muted)}
+.bikeCardBtn{margin-top:4px;border:0;border-radius:8px;padding:7px;font-size:12px;font-weight:bold;background:#376ce9;color:#fff}
+.bikeCardBtn.owned{background:var(--panel);color:var(--text);border:1px solid var(--border)}
+.bikeCardBtn.eq{background:var(--green);color:#081612}
+
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}
-.conf{position:absolute;top:-15px;width:9px;height:14px;
-animation:fall 2.2s linear forwards}
+.conf{position:absolute;top:-15px;width:9px;height:14px;animation:fall 2.2s linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.1}}
-@keyframes pop{50%{transform:scale(1.2)}}
-.pop{animation:pop .4s ease}
-.recent{padding:10px 0;border-bottom:1px solid var(--border);
-font-size:13px;color:var(--muted)}
-footer{text-align:center;color:var(--muted);padding:28px;font-size:12px}
+@keyframes pop{50%{transform:scale(1.15)}}
+.pop{animation:pop .35s ease}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(90px);
+background:var(--panel);border:1px solid var(--blue);color:var(--text);
+padding:11px 18px;border-radius:14px;font-weight:bold;font-size:13px;
+box-shadow:0 10px 25px #00000066;z-index:40;transition:transform .3s ease}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.recent{padding:9px 0;border-bottom:1px solid var(--border);font-size:13px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);padding:26px;font-size:12px}
 @media(max-width:650px){
 .grid{grid-template-columns:1fr}
-.statsgrid{grid-template-columns:repeat(2,1fr)}
-.hero{padding:35px 16px}
+.statsgrid{grid-template-columns:repeat(3,1fr)}
+.hero{padding:32px 15px}
 }
-.xoCell.win,.c4Cell.win{box-shadow:0 0 0 3px var(--green),0 0 18px var(--green);transform:scale(1.06);z-index:2}
+.xoCell.win,.c4Cell.win{box-shadow:0 0 0 3px var(--green),0 0 16px var(--green);transform:scale(1.05);z-index:2}
 .modal{position:fixed;inset:0;background:#00000099;display:none;place-items:center;padding:16px;z-index:30}
 .modalBox{width:100%;max-width:380px;background:var(--panel);border:1px solid var(--border);border-radius:20px;padding:22px}
 .avatarGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0}
@@ -157,15 +202,18 @@ footer{text-align:center;color:var(--muted);padding:28px;font-size:12px}
 </head>
 <body>
 <div id="confetti"></div>
+<div id="toast" class="toast"></div>
 <header>
 <div class="nav">
 <div class="logo"><span>XO</span> ARENA</div>
 <div class="navright">
-<button class="smallbtn" id="themeBtn" onclick="toggleTheme()">Theme</button>
+<button class="smallbtn" id="quickSoundBtn" onclick="quickToggleSound()" title="Toggle Sound">🔊</button>
+<button class="smallbtn" id="themeBtn" onclick="toggleTheme()">🌓</button>
 <button class="smallbtn" id="settingsBtn" onclick="showSettings()">Settings</button>
 </div>
 </div>
 </header>
+
 <main class="container" id="homeScreen">
 <section class="hero">
 <small>ULTIMATE GAMING EXPERIENCE</small>
@@ -173,94 +221,123 @@ footer{text-align:center;color:var(--muted);padding:28px;font-size:12px}
 <p>Play. Compete. Level up. Become a champion.</p>
 <button class="primary" onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">Explore Games ↓</button>
 </section>
+
 <section class="section card">
 <div class="profile">
-<div class="avatar" id="avatarDisplay">P1</div>
+<div class="avatar" id="avatarDisplay">😎</div>
 <div style="flex:1;min-width:0">
-<h3 id="profileName">Player</h3>
-<p class="muted" id="levelText">Level 1 Beginner</p>
+<div class="profileTop">
+<h3 id="profileName" style="margin:0">Player</h3>
+<span class="coinPill" id="homeCoins">🪙 0</span>
+</div>
+<p class="muted" id="levelText" style="margin:4px 0">Level 1 Beginner</p>
 <div class="progress"><div id="xpBar"></div></div>
-<p class="muted" id="xpText">0/100 XP</p>
+<p class="muted" id="xpText" style="margin:4px 0 0">0 / 100 XP</p>
 </div>
 </div>
-<button class="smallbtn" style="margin-top:12px" onclick="editProfile()">Edit Profile</button>
+<button class="smallbtn" style="margin-top:12px" id="editProfileBtn" onclick="editProfile()">Edit Profile</button>
 </section>
+
 <section class="section" id="games">
 <h2>Game Arena</h2>
-<p class="muted">Choose your game and challenge the AI or a friend.</p>
+<p class="muted">Choose your game and challenge the AI, a friend, or the highway.</p>
 <div class="grid">
 <article class="card">
 <div class="gameicon">❌</div>
-<h3>Tic Tac Toe</h3>
-<p>The classic X and O battle.</p>
+<h3 data-game="xo">Tic Tac Toe</h3>
+<p data-desc="xo">The classic X and O battle.</p>
 <button class="play" onclick="openGame('xo')">Play Now</button>
 </article>
 <article class="card">
 <div class="gameicon">🔴</div>
-<h3>Connect Four</h3>
-<p>Connect four pieces in a row.</p>
+<h3 data-game="c4">Connect Four</h3>
+<p data-desc="c4">Connect four pieces in a row.</p>
 <button class="play" onclick="openGame('c4')">Play Now</button>
 </article>
 <article class="card">
 <div class="gameicon">⬜</div>
-<h3>Dots and Boxes</h3>
-<p>Draw lines and capture boxes.</p>
+<h3 data-game="dots">Dots and Boxes</h3>
+<p data-desc="dots">Draw lines and capture boxes.</p>
 <button class="play" onclick="openGame('dots')">Play Now</button>
 </article>
 <article class="card">
 <div class="gameicon">🃏</div>
-<h3>Memory Match</h3>
-<p>Flip cards and match all 8 pairs.</p>
+<h3 data-game="memory">Memory Match</h3>
+<p data-desc="memory">Flip cards and match all 8 pairs.</p>
 <button class="play" onclick="openGame('memory')">Play Now</button>
+</article>
+<article class="card">
+<div class="gameicon">🔢</div>
+<h3 data-game="guess">Number Guess Duel</h3>
+<p data-desc="guess">Crack the secret number first using clues.</p>
+<button class="play" onclick="openGame('guess')">Play Now</button>
+</article>
+<article class="card">
+<div class="gameicon">🏍️</div>
+<h3 data-game="bike">Highway Bike Racer</h3>
+<p data-desc="bike">Swipe lanes, dodge oncoming bikes & unlock rides.</p>
+<button class="play" onclick="openGame('bike')">Play Now</button>
 </article>
 </div>
 </section>
+
 <section class="section">
-<h2>Your Statistics</h2>
+<h2 id="statsHeading">Your Statistics</h2>
 <div class="statsgrid">
-<div class="stat"><strong id="wins">0</strong><span>Wins</span></div>
-<div class="stat"><strong id="losses">0</strong><span>Losses</span></div>
-<div class="stat"><strong id="draws">0</strong><span>Draws</span></div>
-<div class="stat"><strong id="matches">0</strong><span>Matches</span></div>
+<div class="stat"><strong id="wins">0</strong><span id="statWins">Wins</span></div>
+<div class="stat"><strong id="losses">0</strong><span id="statLosses">Losses</span></div>
+<div class="stat"><strong id="draws">0</strong><span id="statDraws">Draws</span></div>
+<div class="stat"><strong id="matches">0</strong><span id="statMatches">Matches</span></div>
+<div class="stat"><strong id="bestStreak">0</strong><span id="statStreak">Best Streak</span></div>
 </div>
 </section>
+
 <section class="section challenge">
-<h2>Daily Challenge</h2>
-<p>Complete 3 matches today and earn 50 bonus XP!</p>
+<h2 id="challengeHeading">Daily Challenge</h2>
+<p id="challengeDesc">Complete 3 matches today and earn 50 bonus XP!</p>
 <div class="progress"><div id="questBar"></div></div>
 <p id="questText">0 / 3 matches completed today</p>
 </section>
+
 <section class="section card">
-<h2>Achievements</h2>
+<h2 id="achievementsHeading">Achievements</h2>
 <div class="badges" id="badges"></div>
 </section>
+
 <section class="section card">
-<h2>Recent Matches</h2>
+<h2 id="recentHeading">Recent Matches</h2>
 <div id="recentList" class="muted">No matches yet. Play your first game!</div>
 </section>
-<section class="section card">
-<h2>Online Multiplayer</h2>
-<p class="muted">Private rooms and online matchmaking are planned for a future update.</p>
-<span class="muted">COMING SOON</span>
-</section>
 </main>
+
 <section class="container" id="gameScreen">
 <div class="panel">
+<div class="topRow">
 <button class="back" onclick="goHome()">← Home</button>
+<span class="coinPill" id="gameCoins" style="display:none">🪙 0</span>
+</div>
 <h1 class="gameTitle" id="gameTitle">Tic Tac Toe</h1>
-<p class="sub">Choose how you want to play</p>
-<div class="modes">
+<p class="sub" id="gameSub">Choose how you want to play</p>
+
+<div class="modes" id="modesRow">
 <button id="aiButton" class="active" onclick="setMode('ai')">Play vs AI</button>
 <button id="twoButton" onclick="setMode('two')">2 Players</button>
 </div>
+
+<div class="p2Names" id="p2Names">
+<input type="text" id="p1NameInput" maxlength="14" placeholder="Player 1 (X)">
+<input type="text" id="p2NameInput" maxlength="14" placeholder="Player 2 (O)">
+</div>
+
 <div class="settings" id="difficultyBox">
-<label for="difficulty">AI Difficulty</label>
+<label for="difficulty" id="diffLabel">AI Difficulty</label>
 <select id="difficulty" onchange="restartGame()">
 <option value="easy">🟢 Easy</option>
 <option value="medium" selected>🟡 Medium</option>
 <option value="hard">🔴 Hard</option>
 </select>
 </div>
+
 <div class="score" id="score"></div>
 <div class="status" id="status"></div>
 <div id="board"></div>
@@ -271,10 +348,11 @@ footer{text-align:center;color:var(--muted);padding:28px;font-size:12px}
 </div>
 </div>
 </section>
+
 <section class="container" id="settingsScreen" style="display:none;padding:25px 0">
 <div class="card">
 <button class="back" onclick="goHome()">← Home</button>
-<h2>Settings</h2>
+<h2 id="settingsTitle">Settings</h2>
 <p><label><input type="checkbox" id="soundToggle" checked> <span id="soundLabel">Sound effects</span></label></p>
 <p><label><input type="checkbox" id="vibrateToggle" checked> <span id="vibrateLabel">Vibration</span></label></p>
 <p><label><span id="langLabel">Language</span><br>
@@ -287,8 +365,8 @@ footer{text-align:center;color:var(--muted);padding:28px;font-size:12px}
 <option value="ja">🇯🇵 日本語</option>
 </select>
 </label></p>
-<p class="muted">Your progress is saved locally on this device.</p>
-<button class="danger" onclick="resetProgress()">Reset All Data</button>
+<p class="muted" id="localNote">Your progress is saved locally on this device.</p>
+<button class="danger" id="resetBtn" onclick="resetProgress()">Reset All Data</button>
 </div>
 </section>
 
@@ -303,304 +381,426 @@ footer{text-align:center;color:var(--muted);padding:28px;font-size:12px}
 </div>
 </div>
 </div>
-<footer>XO Arena Ultimate Version 1.4</footer>
+
+<footer>XO Arena Ultimate Version 2.0</footer>
+
 <script>
 const $=id=>document.getElementById(id);
+
 const translations={
 en:{
 welcome:"Welcome to",
 tagline:"Play. Compete. Level up. Become a champion.",
 explore:"Explore Games",
 arena:"Game Arena",
-choose:"Choose your game and challenge the AI or a friend.",
+choose:"Choose your game and challenge the AI, a friend, or the highway.",
 play:"Play Now",
 stats:"Your Statistics",
 wins:"Wins",
 losses:"Losses",
 draws:"Draws",
 matches:"Matches",
+streak:"Best Streak",
 challenge:"Daily Challenge",
+challengeDesc:"Complete 3 matches today and earn 50 bonus XP!",
+questDone:"Challenge completed!",
+questProg:"matches completed today",
 achievements:"Achievements",
 recent:"Recent Matches",
-online:"Online Multiplayer",
-coming:"COMING SOON",
+noRecent:"No matches yet. Play your first game!",
 settings:"Settings",
 sound:"Sound effects",
 vibration:"Vibration",
 language:"Language",
 home:"Home",
 newMatch:"New Match",
-yourTurn:"Your turn (X)",
-aiTurn:"AI's turn (O)",
+playAi:"Play vs AI",
+twoPlayers:"2 Players",
+subChoose:"Choose how you want to play",
+subBike:"Swipe left or right to dodge oncoming traffic!",
+matchDone:"Match finished",
+yourTurn:"Your turn",
+aiTurn:"AI's turn",
 thinking:"AI is thinking...",
-playerTurn:"Player's turn",
 youWin:"YOU WIN!",
 aiWins:"AI WINS!",
 draw:"It's a draw!",
-difficulty:"AI Difficulty",
+difficulty:"Difficulty",
 easy:"Easy",
 medium:"Medium",
-hard:"Hard"
+hard:"Hard",
+guessBtn:"Guess",
+tooLow:"Too low! Try higher ↑",
+tooHigh:"Too high! Try lower ↓",
+swipeHint:"Swipe ← / → or tap buttons below",
+garage:"Vehicle Garage",
+equip:"Equip",
+equipped:"Equipped",
+buy:"Buy"
 },
 hi:{
 welcome:"आपका स्वागत है",
 tagline:"खेलें। मुकाबला करें। आगे बढ़ें। चैंपियन बनें।",
 explore:"गेम देखें",
 arena:"गेम एरीना",
-choose:"अपना गेम चुनें और AI या दोस्त को चुनौती दें।",
+choose:"अपना गेम चुनें और AI, दोस्त या हाईवे को चुनौती दें।",
 play:"अभी खेलें",
 stats:"आपके आँकड़े",
 wins:"जीत",
 losses:"हार",
 draws:"ड्रॉ",
 matches:"मैच",
+streak:"बेस्ट स्ट्रीक",
 challenge:"दैनिक चुनौती",
+challengeDesc:"आज 3 मैच पूरे करें और 50 बोनस XP पाएँ!",
+questDone:"चुनौती पूरी हुई!",
+questProg:"मैच आज पूरे हुए",
 achievements:"उपलब्धियाँ",
 recent:"हाल के मैच",
-online:"ऑनलाइन मल्टीप्लेयर",
-coming:"जल्द आ रहा है",
+noRecent:"अभी तक कोई मैच नहीं। अपना पहला गेम खेलें!",
 settings:"सेटिंग्स",
 sound:"साउंड इफेक्ट",
 vibration:"वाइब्रेशन",
 language:"भाषा",
 home:"होम",
 newMatch:"नया मैच",
-yourTurn:"आपकी बारी (X)",
-aiTurn:"AI की बारी (O)",
+playAi:"AI से खेलें",
+twoPlayers:"2 खिलाड़ी",
+subChoose:"खेलने का तरीका चुनें",
+subBike:"सामने से आती गाड़ियों से बचने के लिए बाएँ या दाएँ स्वाइप करें!",
+matchDone:"मैच समाप्त",
+yourTurn:"आपकी बारी",
+aiTurn:"AI की बारी",
 thinking:"AI सोच रहा है...",
-playerTurn:"खिलाड़ी की बारी",
 youWin:"आप जीत गए!",
 aiWins:"AI जीत गया!",
 draw:"मैच ड्रॉ!",
-difficulty:"AI कठिनाई",
+difficulty:"कठिनाई",
 easy:"आसान",
 medium:"मध्यम",
-hard:"कठिन"
+hard:"कठिन",
+guessBtn:"अनुमान",
+tooLow:"बहुत कम! बड़ा नंबर चुनें ↑",
+tooHigh:"बहुत ज़्यादा! छोटा नंबर चुनें ↓",
+swipeHint:"बाएँ ← / दाएँ → स्वाइप करें या नीचे बटन दबाएँ",
+garage:"वाहन गैरेज",
+equip:"चुनें",
+equipped:"चुना हुआ",
+buy:"खरीदें"
 },
 es:{
 welcome:"Bienvenido a",
 tagline:"Juega. Compite. Sube de nivel. Sé campeón.",
 explore:"Explorar juegos",
 arena:"Arena de juegos",
-choose:"Elige un juego y desafía a la IA o a un amigo.",
+choose:"Elige un juego y desafía a la IA, a un amigo o la autopista.",
 play:"Jugar ahora",
 stats:"Tus estadísticas",
 wins:"Victorias",
 losses:"Derrotas",
 draws:"Empates",
 matches:"Partidas",
+streak:"Mejor racha",
 challenge:"Desafío diario",
+challengeDesc:"¡Completa 3 partidas hoy y gana 50 XP extra!",
+questDone:"¡Desafío completado!",
+questProg:"partidas completadas hoy",
 achievements:"Logros",
 recent:"Partidas recientes",
-online:"Multijugador online",
-coming:"PRÓXIMAMENTE",
+noRecent:"Aún no hay partidas. ¡Juega tu primera!",
 settings:"Configuración",
 sound:"Efectos de sonido",
 vibration:"Vibración",
 language:"Idioma",
 home:"Inicio",
 newMatch:"Nueva partida",
-yourTurn:"Tu turno (X)",
-aiTurn:"Turno de la IA (O)",
+playAi:"Jugar vs IA",
+twoPlayers:"2 Jugadores",
+subChoose:"Elige cómo quieres jugar",
+subBike:"¡Desliza a izquierda o derecha para esquivar el tráfico!",
+matchDone:"Partida terminada",
+yourTurn:"Tu turno",
+aiTurn:"Turno de la IA",
 thinking:"La IA está pensando...",
-playerTurn:"Turno del jugador",
 youWin:"¡HAS GANADO!",
 aiWins:"¡GANA LA IA!",
 draw:"¡Empate!",
-difficulty:"Dificultad de IA",
+difficulty:"Dificultad",
 easy:"Fácil",
 medium:"Medio",
-hard:"Difícil"
+hard:"Difícil",
+guessBtn:"Probar",
+tooLow:"¡Muy bajo! Sube ↑",
+tooHigh:"¡Muy alto! Baja ↓",
+swipeHint:"Desliza ← / → o usa los botones",
+garage:"Garaje de vehículos",
+equip:"Equipar",
+equipped:"Equipado",
+buy:"Comprar"
 },
 fr:{
 welcome:"Bienvenue sur",
 tagline:"Jouez. Rivalisez. Progressez. Devenez champion.",
 explore:"Explorer les jeux",
 arena:"Arène de jeux",
-choose:"Choisissez un jeu et défiez l'IA ou un ami.",
+choose:"Choisissez un jeu et défiez l'IA, un ami ou l'autoroute.",
 play:"Jouer",
 stats:"Vos statistiques",
 wins:"Victoires",
 losses:"Défaites",
 draws:"Égalités",
 matches:"Matchs",
+streak:"Meilleure série",
 challenge:"Défi quotidien",
+challengeDesc:"Terminez 3 matchs aujourd'hui et gagnez 50 XP bonus !",
+questDone:"Défi terminé !",
+questProg:"matchs terminés aujourd'hui",
 achievements:"Succès",
 recent:"Matchs récents",
-online:"Multijoueur en ligne",
-coming:"BIENTÔT DISPONIBLE",
+noRecent:"Aucun match. Lancez votre première partie !",
 settings:"Paramètres",
 sound:"Effets sonores",
 vibration:"Vibration",
 language:"Langue",
 home:"Accueil",
 newMatch:"Nouveau match",
-yourTurn:"À vous de jouer (X)",
-aiTurn:"Tour de l'IA (O)",
+playAi:"Jouer vs IA",
+twoPlayers:"2 Joueurs",
+subChoose:"Choisissez votre mode de jeu",
+subBike:"Glissez à gauche ou à droite pour éviter les motos !",
+matchDone:"Match terminé",
+yourTurn:"À vous de jouer",
+aiTurn:"Tour de l'IA",
 thinking:"L'IA réfléchit...",
-playerTurn:"Tour du joueur",
-youWin:"VOUS AVEZ GAGNÉ!",
-aiWins:"L'IA A GAGNÉ!",
-draw:"Match nul!",
-difficulty:"Difficulté de l'IA",
+youWin:"VOUS AVEZ GAGNÉ !",
+aiWins:"L'IA A GAGNÉ !",
+draw:"Match nul !",
+difficulty:"Difficulté",
 easy:"Facile",
 medium:"Moyen",
-hard:"Difficile"
+hard:"Difficile",
+guessBtn:"Deviner",
+tooLow:"Trop bas ! Plus haut ↑",
+tooHigh:"Trop haut ! Plus bas ↓",
+swipeHint:"Glissez ← / → ou appuyez ci-dessous",
+garage:"Garage",
+equip:"Équiper",
+equipped:"Équipé",
+buy:"Acheter"
 },
 de:{
 welcome:"Willkommen bei",
 tagline:"Spiele. Kämpfe. Steige auf. Werde Champion.",
 explore:"Spiele entdecken",
 arena:"Spiele-Arena",
-choose:"Wähle ein Spiel und fordere die KI oder einen Freund heraus.",
+choose:"Wähle ein Spiel und fordere die KI, einen Freund oder die Straße heraus.",
 play:"Jetzt spielen",
 stats:"Deine Statistiken",
 wins:"Siege",
 losses:"Niederlagen",
 draws:"Unentschieden",
 matches:"Spiele",
+streak:"Beste Serie",
 challenge:"Tägliche Herausforderung",
+challengeDesc:"Schließe heute 3 Spiele ab und erhalte 50 Bonus-XP!",
+questDone:"Herausforderung abgeschlossen!",
+questProg:"Spiele heute abgeschlossen",
 achievements:"Erfolge",
 recent:"Letzte Spiele",
-online:"Online-Multiplayer",
-coming:"DEMNÄCHST",
+noRecent:"Noch keine Spiele. Starte dein erstes Match!",
 settings:"Einstellungen",
 sound:"Soundeffekte",
 vibration:"Vibration",
 language:"Sprache",
 home:"Startseite",
 newMatch:"Neues Spiel",
-yourTurn:"Du bist dran (X)",
-aiTurn:"KI ist dran (O)",
+playAi:"Gegen KI",
+twoPlayers:"2 Spieler",
+subChoose:"Wähle deinen Spielmodus",
+subBike:"Wische nach links oder rechts, um dem Verkehr auszuweichen!",
+matchDone:"Spiel beendet",
+yourTurn:"Du bist dran",
+aiTurn:"KI ist dran",
 thinking:"KI denkt nach...",
-playerTurn:"Spieler ist dran",
 youWin:"DU GEWINNST!",
 aiWins:"KI GEWINNT!",
 draw:"Unentschieden!",
-difficulty:"KI-Schwierigkeit",
+difficulty:"Schwierigkeit",
 easy:"Einfach",
 medium:"Mittel",
-hard:"Schwer"
+hard:"Schwer",
+guessBtn:"Raten",
+tooLow:"Zu niedrig! Höher ↑",
+tooHigh:"Zu hoch! Niedriger ↓",
+swipeHint:"Wische ← / → oder nutze die Tasten",
+garage:"Fahrzeug-Garage",
+equip:"Wählen",
+equipped:"Gewählt",
+buy:"Kaufen"
 },
 ja:{
 welcome:"ようこそ",
 tagline:"プレイ。対戦。レベルアップ。チャンピオンになろう。",
 explore:"ゲームを見る",
 arena:"ゲームアリーナ",
-choose:"ゲームを選んでAIや友達に挑戦しよう。",
+choose:"ゲームを選んでAIや友達、ハイウェイに挑戦しよう。",
 play:"プレイ",
 stats:"あなたの統計",
 wins:"勝利",
 losses:"敗北",
 draws:"引き分け",
 matches:"試合",
+streak:"最高連勝",
 challenge:"デイリーチャレンジ",
+challengeDesc:"今日3試合プレイしてボーナス50 XPを獲得しよう！",
+questDone:"チャレンジ達成！",
+questProg:"試合を今日完了",
 achievements:"実績",
 recent:"最近の試合",
-online:"オンラインマルチプレイヤー",
-coming:"近日公開",
+noRecent:"まだ試合がありません。最初のゲームをプレイしよう！",
 settings:"設定",
 sound:"効果音",
 vibration:"振動",
 language:"言語",
 home:"ホーム",
 newMatch:"新しい試合",
-yourTurn:"あなたの番 (X)",
-aiTurn:"AIの番 (O)",
+playAi:"AIと対戦",
+twoPlayers:"2人プレイ",
+subChoose:"プレイ方法を選択",
+subBike:"左右にスワイプして対向車をよけよう！",
+matchDone:"試合終了",
+yourTurn:"あなたの番",
+aiTurn:"AIの番",
 thinking:"AIが考えています...",
-playerTurn:"プレイヤーの番",
-youWin:"あなたの勝利!",
-aiWins:"AIの勝利!",
-draw:"引き分け!",
-difficulty:"AIの難易度",
+youWin:"あなたの勝利！",
+aiWins:"AIの勝利！",
+draw:"引き分け！",
+difficulty:"難易度",
 easy:"簡単",
 medium:"普通",
-hard:"難しい"
+hard:"難しい",
+guessBtn:"予想",
+tooLow:"小さいです！もっと上 ↑",
+tooHigh:"大きいです！もっと下 ↓",
+swipeHint:"左右にスワイプ ← / → または下のボタン",
+garage:"ガレージ",
+equip:"装備",
+equipped:"装備中",
+buy:"購入"
 }
 };
-const KEY="xoArenaUltimate_14";
+
+const KEY="xoArenaUltimate_20";
 const fresh=()=>({
-name:"Player",avatar:"P1",xp:0,wins:0,losses:0,draws:0,matches:0,
+name:"Player",avatar:"😎",xp:0,wins:0,losses:0,draws:0,matches:0,
+streak:0,bestStreak:0,coins:50,bikeBest:0,
+ownedBikes:["street"],equippedBike:"street",
 sound:true,vibrate:true,theme:"dark",language:"en",recent:[],
 questDate:new Date().toDateString(),quest:0,questClaimed:false,
-achievements:[],playedGames:[]
+achievements:[],playedGames:[],p2Name:"Player 2"
 });
+
 let data;
-try{data={...fresh(),...JSON.parse(localStorage.getItem(KEY)||"{}")}}
-catch(e){data=fresh()}
+try{
+const old=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem("xoArenaUltimate_14")||"{}");
+data={...fresh(),...old};
+if(!data.avatar||data.avatar==="P1")data.avatar="😎";
+if(!Array.isArray(data.ownedBikes)||!data.ownedBikes.length)data.ownedBikes=["street"];
+}catch(e){data=fresh()}
+
 function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
-function t(key){
-return translations[data.language]?.[key]||translations.en[key]||key;
-}
+function t(key){return translations[data.language]?.[key]||translations.en[key]||key}
+
+const bikesCatalog=[
+{id:"street",name:"Street 150",icon:"🏍️",price:0,color:"#42c9ff",accent:"#ffffff",handling:0.22,coinMult:1,desc:"Balanced starter ride"},
+{id:"sport",name:"Vortex RR",icon:"🏁",price:120,color:"#ff5277",accent:"#ffd04c",handling:0.32,coinMult:1,desc:"Fast lane switching"},
+{id:"neon",name:"Neon Volt",icon:"⚡",price:250,color:"#a66bff",accent:"#39d9a0",handling:0.28,coinMult:1.5,desc:"1.5x road coin bonus"},
+{id:"hyper",name:"Apex GPX",icon:"🔥",price:450,color:"#ffd04c",accent:"#ff6489",handling:0.38,coinMult:2,desc:"Pro handling + 2x coins"}
+];
+
 let game="xo",mode="ai",difficulty="medium",turn="X",over=false,aiBusy=false;
 let xo=[],c4=[],hEdges=[],vEdges=[],boxes=[];
 let memCards=[],memFlipped=[],memOwner=[],memSeen={},memLock=false;
-let aiTimer=null,memTimer=null;
-let roundX=0,roundO=0;
-let winCells=[];
-let selectedAvatar=data.avatar||"P1";
-const achievementList=[
-["first","First Victory","Win your first match","[1]"],
-["five","Getting Started","Play 5 matches","[5]"],
-["ten","Veteran","Play 10 matches","[10]"],
-["perfect","Unbeatable","Win 5 matches","[W5]"],
-["allgames","Game Explorer","Play all four games","[ALL]"]
-];
-let playedGames=Array.isArray(data.playedGames)?data.playedGames:[];
+let guessSecret=0,guessMax=50,guessHistory=[],guessLow=1,guessHigh=50;
+let aiTimer=null,memTimer=null,toastTimer=null;
+let roundX=0,roundO=0,winCells=[];
+let selectedAvatar=data.avatar||"😎";
 
-function applyLanguage(){
-const set=(id,key)=>{
-const el=$(id);
-if(el)el.textContent=t(key);
-};
+/* BIKE RACER STATE */
+let bikeRAF=null,bikeRunning=false,bikeLane=1,bikeX=0,bikeScore=0,bikeSpeed=4.5;
+let bikeRunCoins=0,bikeObstacles=[],bikeCoinsList=[],bikeRoadOffset=0,bikeFrame=0;
+let touchStartX=null,bikeCrashTime=0,bikeSparks=[];
+
+const achievementList=[
+["first","First Victory","Win your first match vs AI","🏆"],
+["five","Getting Started","Play 5 matches","🎮"],
+["ten","Veteran","Play 10 matches","⭐"],
+["perfect","Unbeatable","Win 5 matches vs AI","👑"],
+["streak3","Hot Streak","Win 3 AI matches in a row","🔥"],
+["roadrunner","Road Runner","Score 500+ in Highway Bike Racer","🏍️"],
+["allgames","Game Explorer","Play all 6 games","🌟"]
+];
+
 const gameNames={
 xo:"Tic Tac Toe",
 c4:"Connect Four",
 dots:"Dots and Boxes",
-memory:"Memory Match"
+memory:"Memory Match",
+guess:"Number Guess Duel",
+bike:"Highway Bike Racer"
 };
+
+function showToast(msg){
+const el=$("toast");
+el.textContent=msg;
+el.classList.add("show");
+clearTimeout(toastTimer);
+toastTimer=setTimeout(()=>el.classList.remove("show"),2600);
+}
+
+function pName(side){
+if(mode==="ai")return side==="X"?(data.name||"You"):"AI";
+if(side==="X")return ($("p1NameInput").value.trim()||data.name||"Player 1");
+return ($("p2NameInput").value.trim()||data.p2Name||"Player 2");
+}
+
+function applyLanguage(){
+const set=(id,key)=>{const el=$(id);if(el)el.textContent=t(key)};
 $("gameTitle").textContent=gameNames[game]||"XO Arena";
-const statKeys=["wins","losses","draws","matches"];
-document.querySelectorAll(".statsgrid .stat span").forEach((el,i)=>{
-if(statKeys[i])el.textContent=t(statKeys[i]);
-});
-document.querySelector(".hero h1").innerHTML=
-t("welcome")+" <span class='gradient'>XO Arena</span>";
+document.querySelector(".hero h1").innerHTML=t("welcome")+" <span class='gradient'>XO Arena</span>";
 document.querySelector(".hero p").textContent=t("tagline");
 document.querySelector(".hero .primary").textContent=t("explore")+" ↓";
 document.querySelector("#games h2").textContent=t("arena");
 document.querySelector("#games > .muted").textContent=t("choose");
-document.querySelectorAll(".play").forEach(b=>{
-b.textContent=t("play");
-});
-const challengeHeading=document.querySelector(".challenge h2");
-if(challengeHeading)challengeHeading.textContent=t("challenge");
-const badgesHeading=$("badges")?.parentElement?.querySelector("h2");
-if(badgesHeading)badgesHeading.textContent=t("achievements");
-const recentHeading=$("recentList")?.parentElement?.querySelector("h2");
-if(recentHeading)recentHeading.textContent=t("recent");
-const sections=document.querySelectorAll("#homeScreen .section");
-const onlineHeading=sections.length?sections[sections.length-1].querySelector("h2"):null;
-if(onlineHeading)onlineHeading.textContent=t("online");
-$("aiButton").textContent="Play vs AI";
-$("twoButton").textContent="2 Players";
-const diffLabel=document.querySelector("label[for='difficulty']");
-if(diffLabel)diffLabel.textContent=t("difficulty");
-$("difficulty").options[0].text="🟢 "+t("easy");
-$("difficulty").options[1].text="🟡 "+t("medium");
-$("difficulty").options[2].text="🔴 "+t("hard");
-document.querySelectorAll(".back").forEach(b=>{
-b.textContent="← "+t("home");
-});
-document.querySelectorAll(".restart").forEach(b=>{
-b.textContent=t("newMatch");
-});
+document.querySelectorAll(".play").forEach(b=>b.textContent=t("play"));
+set("statsHeading","stats");
+set("statWins","wins");
+set("statLosses","losses");
+set("statDraws","draws");
+set("statMatches","matches");
+set("statStreak","streak");
+set("challengeHeading","challenge");
+set("challengeDesc","challengeDesc");
+set("achievementsHeading","achievements");
+set("recentHeading","recent");
 set("settingsBtn","settings");
+set("settingsTitle","settings");
 set("soundLabel","sound");
 set("vibrateLabel","vibration");
 set("langLabel","language");
-render();
+$("aiButton").textContent=t("playAi");
+$("twoButton").textContent=t("twoPlayers");
+$("diffLabel").textContent=t("difficulty");
+$("difficulty").options[0].text="🟢 "+t("easy");
+$("difficulty").options[1].text="🟡 "+t("medium");
+$("difficulty").options[2].text="🔴 "+t("hard");
+document.querySelectorAll(".back").forEach(b=>b.textContent="← "+t("home"));
+document.querySelectorAll(".restart").forEach(b=>b.textContent=t("newMatch"));
+$("quickSoundBtn").textContent=data.sound?"🔊":"🔇";
+updateHome();
+if($("gameScreen").style.display==="block")render();
 }
+
 function refreshDailyQuest(){
 const today=new Date().toDateString();
 if(data.questDate!==today){
@@ -611,7 +811,9 @@ data.questDate=today;data.quest=0;data.questClaimed=false;save();
 function updateHome(){
 refreshDailyQuest();
 $("profileName").textContent=data.name;
-$("avatarDisplay").textContent=data.avatar||"P1";
+$("avatarDisplay").textContent=data.avatar||"😎";
+$("homeCoins").textContent="🪙 "+Math.floor(data.coins||0);
+$("gameCoins").textContent="🪙 "+Math.floor(data.coins||0);
 const level=Math.floor(data.xp/100)+1;
 const progress=data.xp%100;
 $("levelText").textContent="Level "+level+" "+(level<3?"Beginner":level<6?"Pro Player":"Champion");
@@ -621,8 +823,10 @@ $("wins").textContent=data.wins;
 $("losses").textContent=data.losses;
 $("draws").textContent=data.draws;
 $("matches").textContent=data.matches;
+$("bestStreak").textContent=data.bestStreak||0;
 $("questBar").style.width=(Math.min(data.quest,3)/3*100)+"%";
-$("questText").textContent=data.quest>=3?"Challenge completed!":data.quest+" / 3 matches completed today";
+$("questText").textContent=data.quest>=3?t("questDone"):data.quest+" / 3 "+t("questProg");
+
 $("badges").innerHTML="";
 achievementList.forEach(a=>{
 const unlocked=data.achievements.includes(a[0]);
@@ -632,12 +836,13 @@ el.textContent=a[3]+" "+a[1];
 el.title=a[2];
 $("badges").appendChild(el);
 });
+
 $("recentList").innerHTML="";
 if(!data.recent.length){
-$("recentList").textContent="No matches yet. Play your first game!";
+$("recentList").textContent=t("noRecent");
 return;
 }
-data.recent.slice(0,6).forEach(m=>{
+data.recent.slice(0,7).forEach(m=>{
 const el=document.createElement("div");
 el.className="recent";
 el.textContent=m;
@@ -648,9 +853,12 @@ $("recentList").appendChild(el);
 function addXP(n){data.xp+=n;save();updateHome()}
 function unlock(id){
 if(!data.achievements.includes(id)){
-data.achievements.push(id);save();
+data.achievements.push(id);
+const found=achievementList.find(a=>a[0]===id);
+if(found)showToast("🏅 Achievement: "+found[1]);
+save();
 }
-}
+  }
 
 const avatarChoices=["😎","🔥","⚡","👑","🎯","🚀","🎮","🏆","🦁","🐉"];
 function editProfile(){
@@ -666,13 +874,11 @@ avatarChoices.forEach(av=>{
 const btn=document.createElement("button");
 btn.className="avatarOpt"+(selectedAvatar===av?" active":"");
 btn.textContent=av;
-btn.onclick=()=>{selectedAvatar=av;renderAvatarGrid();};
+btn.onclick=()=>{selectedAvatar=av;renderAvatarGrid()};
 grid.appendChild(btn);
 });
 }
-function closeProfile(){
-$("profileModal").style.display="none";
-}
+function closeProfile(){$("profileModal").style.display="none"}
 function saveProfile(){
 const val=$("nameInput").value.trim();
 if(val)data.name=val.slice(0,18);
@@ -680,10 +886,11 @@ data.avatar=selectedAvatar;
 save();updateHome();closeProfile();
 }
 function resetProgress(){
-if(confirm("Reset all stats, XP, and achievements?")){
+if(confirm("Reset all stats, XP, coins, bikes, and achievements?")){
 localStorage.removeItem(KEY);
+localStorage.removeItem("xoArenaUltimate_14");
 data=fresh();
-save();updateHome();goHome();
+save();applyLanguage();goHome();
 }
 }
 
@@ -692,7 +899,16 @@ data.theme=data.theme==="dark"?"light":"dark";
 document.body.classList.toggle("light",data.theme==="light");save();
 }
 
+function quickToggleSound(){
+data.sound=!data.sound;
+$("soundToggle").checked=data.sound;
+$("quickSoundBtn").textContent=data.sound?"🔊":"🔇";
+save();
+if(data.sound)sound("move");
+}
+
 function showSettings(){
+stopBikeLoop();
 $("homeScreen").style.display="none";
 $("gameScreen").style.display="none";
 $("settingsScreen").style.display="block";
@@ -703,22 +919,17 @@ window.scrollTo(0,0);
 }
 
 function goHome(){
-clearTimeout(aiTimer);
-clearTimeout(memTimer);
+clearTimeout(aiTimer);clearTimeout(memTimer);
+stopBikeLoop();
 $("gameScreen").style.display="none";
 $("settingsScreen").style.display="none";
 $("homeScreen").style.display="block";
 updateHome();window.scrollTo(0,0);
 }
 
-$("soundToggle").onchange=e=>{data.sound=e.target.checked;save()};
+$("soundToggle").onchange=e=>{data.sound=e.target.checked;$("quickSoundBtn").textContent=data.sound?"🔊":"🔇";save()};
 $("vibrateToggle").onchange=e=>{data.vibrate=e.target.checked;save()};
-$("language").onchange=e=>{
-data.language=e.target.value;
-save();
-updateHome();
-applyLanguage();
-};
+$("language").onchange=e=>{data.language=e.target.value;save();applyLanguage()};
 
 function sound(type){
 if(!data.sound)return;
@@ -726,29 +937,29 @@ try{
 const ctx=new(window.AudioContext||window.webkitAudioContext)();
 const osc=ctx.createOscillator(),gain=ctx.createGain();
 osc.connect(gain);gain.connect(ctx.destination);
-osc.frequency.value=type==="win"?660:type==="draw"?330:440;
+osc.frequency.value=type==="win"?680:type==="coin"?880:type==="crash"?160:type==="draw"?330:440;
 gain.gain.setValueAtTime(.08,ctx.currentTime);
 gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.18);
 osc.start();osc.stop(ctx.currentTime+.18);
-setTimeout(()=>ctx.close(),300);
+setTimeout(()=>ctx.close(),280);
 }catch(e){}
 }
 
 function vibrate(type){
 if(!data.vibrate||!navigator.vibrate)return;
-navigator.vibrate(type==="win"?[130,70,130,70,250]:type==="draw"?90:25);
+navigator.vibrate(type==="win"?[120,60,120,60,220]:type==="crash"?[180,60,180]:type==="draw"?90:22);
 }
 
 function confetti(){
 const root=$("confetti");root.innerHTML="";
-for(let i=0;i<65;i++){
+for(let i=0;i<60;i++){
 const el=document.createElement("i");el.className="conf";
 el.style.left=Math.random()*100+"%";
 el.style.background=["#42c9ff","#a66bff","#ffd04c","#39d9a0","#ff6489"][i%5];
-el.style.animationDelay=Math.random()*.7+"s";
+el.style.animationDelay=Math.random()*.6+"s";
 root.appendChild(el);
 }
-setTimeout(()=>root.innerHTML="",3000);
+setTimeout(()=>root.innerHTML="",2800);
 }
 
 function openGame(which){
@@ -756,12 +967,20 @@ game=which;mode="ai";
 $("homeScreen").style.display="none";
 $("settingsScreen").style.display="none";
 $("gameScreen").style.display="block";
-const names={xo:"Tic Tac Toe",c4:"Connect Four",dots:"Dots and Boxes",memory:"Memory Match"};
-$("gameTitle").textContent=names[game]||"XO Arena";
+$("gameTitle").textContent=gameNames[game]||"XO Arena";
+
+const isBike=game==="bike";
+$("modesRow").style.display=isBike?"none":"flex";
+$("p2Names").style.display="none";
+$("gameCoins").style.display=isBike?"inline-block":"none";
+$("gameSub").textContent=isBike?t("subBike"):t("subChoose");
 $("aiButton").classList.add("active");
 $("twoButton").classList.remove("active");
 $("difficultyBox").style.display="flex";
-window.scrollTo(0,0);restartGame();
+$("p1NameInput").value=data.name||"Player 1";
+$("p2NameInput").value=data.p2Name||"Player 2";
+window.scrollTo(0,0);
+restartGame();
 }
 
 function setMode(value){
@@ -769,28 +988,41 @@ mode=value;
 $("aiButton").classList.toggle("active",mode==="ai");
 $("twoButton").classList.toggle("active",mode==="two");
 $("difficultyBox").style.display=mode==="ai"?"flex":"none";
+$("p2Names").style.display=mode==="two"?"flex":"none";
 restartGame();
 }
 
+$("p2NameInput").onchange=e=>{
+const v=e.target.value.trim();
+if(v){data.p2Name=v.slice(0,14);save();}
+updateInfo();
+};
+$("p1NameInput").onchange=()=>updateInfo();
+
 function initMemory(){
-const
-  syms=["⚽","🔥","⚡","👑","🎯","🚀","🏆","💎"];
+const syms=["⚽","🔥","⚡","👑","🎯","🚀","🏆","💎"];
 const deck=[...syms,...syms];
 for(let i=deck.length-1;i>0;i--){
 const j=Math.floor(Math.random()*(i+1));
 [deck[i],deck[j]]=[deck[j],deck[i]];
 }
 memCards=deck.map((sym,idx)=>({id:idx,sym,open:false,matched:false}));
-memFlipped=[];
-memOwner=Array(16).fill("");
-memSeen={};
-memLock=false;
+memFlipped=[];memOwner=Array(16).fill("");memSeen={};memLock=false;
+}
+
+function initGuess(){
+guessMax=difficulty==="easy"?20:difficulty==="hard"?100:50;
+guessSecret=Math.floor(Math.random()*guessMax)+1;
+guessLow=1;guessHigh=guessMax;
+guessHistory=[];
 }
 
 function restartGame(){
 clearTimeout(aiTimer);clearTimeout(memTimer);
+stopBikeLoop();
 turn="X";over=false;aiBusy=false;
 roundX=0;roundO=0;winCells=[];
+difficulty=$("difficulty").value;
 if(game==="xo")xo=Array(9).fill("");
 if(game==="c4")c4=Array.from({length:6},()=>Array(7).fill(""));
 if(game==="dots"){
@@ -799,18 +1031,27 @@ vEdges=Array.from({length:3},()=>Array(4).fill(""));
 boxes=Array.from({length:3},()=>Array(3).fill(""));
 }
 if(game==="memory")initMemory();
+if(game==="guess")initGuess();
 $("result").textContent="";
-difficulty=$("difficulty").value;
 render();
+if(game==="bike")startBikeGame();
 }
 
 function updateInfo(){
-$("status").textContent=over?"Match finished":aiBusy?t("thinking"):
-mode==="ai"?(turn==="X"?t("yourTurn"):t("aiTurn")):"Player "+turn+"'s turn";
+if(game==="bike"){
+$("status").textContent=over?t("matchDone"):t("swipeHint");
+$("score").textContent="Best Score: "+(data.bikeBest||0)+" | Coins: 🪙 "+Math.floor(data.coins||0);
+return;
+}
+const turnLabel=mode==="ai"
+?(turn==="X"?t("yourTurn")+" (X)":t("aiTurn")+" (O)")
+:(pName(turn)+" ("+turn+")");
+$("status").textContent=over?t("matchDone"):aiBusy?t("thinking"):turnLabel;
 $("score").textContent=
-"X: "+roundX+" | O: "+roundO+
+pName("X")+": "+roundX+" | "+pName("O")+": "+roundO+
 (game==="dots"?" | Boxes: "+(roundX+roundO)+"/9":"")+
-(game==="memory"?" | Pairs: "+(roundX+roundO)+"/8":"");
+(game==="memory"?" | Pairs: "+(roundX+roundO)+"/8":"")+
+(game==="guess"?" | Range: "+guessLow+"–"+guessHigh:"");
 }
 
 function render(){
@@ -819,6 +1060,8 @@ if(game==="xo")renderXO();
 if(game==="c4")renderC4();
 if(game==="dots")renderDots();
 if(game==="memory")renderMemory();
+if(game==="guess")renderGuess();
+if(game==="bike")renderBikeShell();
 }
 
 function switchTurn(){
@@ -826,49 +1069,64 @@ turn=turn==="X"?"O":"X";render();
 if(mode==="ai"&&turn==="O"&&!over)runAI();
 }
 
-function finish(result){
+function finish(result,customNote=""){
 if(over)return;
 over=true;
 if(result==="draw"){
-if(mode==="ai")data.draws++;
+if(mode==="ai"){data.draws++;data.streak=0;}
 $("result").textContent=t("draw");
 sound("draw");vibrate("draw");
 }else if(result==="X"){
 roundX++;
-if(mode==="ai"){data.wins++;$("result").textContent=t("youWin");addXP(25);}
-else{$("result").textContent="PLAYER X WINS!";addXP(10);}
-sound("win");vibrate("win");confetti();unlock("first");
+if(mode==="ai"){
+data.wins++;
+data.streak=(data.streak||0)+1;
+data.bestStreak=Math.max(data.bestStreak||0,data.streak);
+data.coins=(data.coins||0)+15;
+$("result").textContent=t("youWin")+" (+15 🪙)";
+addXP(25);unlock("first");
+if(data.streak>=3)unlock("streak3");
+}else{
+$("result").textContent=pName("X")+" WINS!";
+addXP(10);
+}
+sound("win");vibrate("win");confetti();
 }else{
 roundO++;
-if(mode==="ai"){data.losses++;$("result").textContent=t("aiWins");sound("draw");vibrate("draw");}
-else{$("result").textContent="PLAYER O WINS!";addXP(10);sound("win");vibrate("win");confetti();}
+if(mode==="ai"){
+data.losses++;data.streak=0;
+$("result").textContent=t("aiWins");
+sound("draw");vibrate("draw");
+}else{
+$("result").textContent=pName("O")+" WINS!";
+addXP(10);sound("win");vibrate("win");confetti();
 }
-if(mode==="ai")data.matches++;
+}
+if(customNote)$("result").textContent+=" "+customNote;
+data.matches++;
 if(!Array.isArray(data.playedGames))data.playedGames=[];
 if(!data.playedGames.includes(game))data.playedGames.push(game);
-playedGames=data.playedGames;
-const today=new Date().toDateString();
-if(data.questDate!==today){
-data.questDate=today;data.quest=0;data.questClaimed=false;
-}
+
+refreshDailyQuest();
 data.quest=Math.min(3,data.quest+1);
 if(data.quest===3&&!data.questClaimed){
-data.questClaimed=true;data.xp+=50;
+data.questClaimed=true;data.xp+=50;data.coins=(data.coins||0)+30;
 $("result").textContent+=" +50 Quest XP!";
 }
-const gameLabel={xo:"Tic Tac Toe",c4:"Connect Four",dots:"Dots and Boxes",memory:"Memory Match"}[game]||game;
-const outcomeLabel=result==="draw"?"Draw":result==="X"?(mode==="ai"?"You won":"Player X won"):(mode==="ai"?"AI won":"Player O won");
-data.recent.unshift(gameLabel+" - "+outcomeLabel);
-data.recent=data.recent.slice(0,10);
+const label=gameNames[game]||game;
+const outcome=result==="draw"?"Draw":result==="X"?(mode==="ai"?"Won vs AI":pName("X")+" won"):(mode==="ai"?"Lost vs AI":pName("O")+" won");
+data.recent.unshift(label+" — "+outcome);
+data.recent=data.recent.slice(0,12);
 if(data.matches>=5)unlock("five");
 if(data.matches>=10)unlock("ten");
 if(data.wins>=5)unlock("perfect");
-if(["xo","c4","dots","memory"].every(g=>playedGames.includes(g)))unlock("allgames");
+if(["xo","c4","dots","memory","guess","bike"].every(g=>data.playedGames.includes(g)))unlock("allgames");
 save();updateHome();
 $("result").classList.remove("pop");void $("result").offsetWidth;$("result").classList.add("pop");
 render();
 }
-  /* TIC TAC TOE */
+
+/* TIC TAC TOE */
 function xoWinner(b,record=false){
 const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
 for(const [a,c,d] of lines){
@@ -888,8 +1146,7 @@ b.className="xoCell "+(v==="O"?"o ":"")+(winCells.includes(i)?"win":"");
 b.textContent=v;b.disabled=!!v||over||aiBusy;
 b.onclick=()=>{
 if(over||aiBusy||xo[i])return;
-xo[i]=turn;
-sound("move");vibrate("move");
+xo[i]=turn;sound("move");vibrate("move");
 const w=xoWinner(xo,true);if(w)finish(w);else switchTurn();
 };
 board.appendChild(b);
@@ -937,26 +1194,19 @@ function c4Winner(b,record=false){
 for(let r=0;r<6;r++)for(let c=0;c<7;c++){
 const p=b[r][c];if(!p)continue;
 for(const [dr,dc] of [[0,1],[1,0],[1,1],[1,-1]]){
-let ok=true;
-const coords=[[r,c]];
+let ok=true;const coords=[[r,c]];
 for(let k=1;k<4;k++){
 const rr=r+dr*k,cc=c+dc*k;
 if(rr<0||rr>=6||cc<0||cc>=7||b[rr][cc]!==p){ok=false;break;}
 coords.push([rr,cc]);
 }
-if(ok){
-if(record)winCells=coords.map(([rr,cc])=>rr+","+cc);
-return p;
-}
+if(ok){if(record)winCells=coords.map(([rr,cc])=>rr+","+cc);return p;}
 }
 }
 return b.every(row=>row.every(Boolean))?"draw":null;
 }
 
-function drop(b,c,p){
-for(let r=5;r>=0;r--)if(!b[r][c]){b[r][c]=p;return r;}
-return -1;
-}
+function drop(b,c,p){for(let r=5;r>=0;r--)if(!b[r][c]){b[r][c]=p;return r;}return -1}
 
 function renderC4(){
 const board=document.createElement("div");board.className="c4Board";
@@ -973,17 +1223,13 @@ $("board").replaceChildren(board);
 
 function playC4(c){
 if(over||aiBusy||c4[0][c])return;
-drop(c4,c,turn);
-sound("move");vibrate("move");
+drop(c4,c,turn);sound("move");vibrate("move");
 const w=c4Winner(c4,true);if(w)finish(w);else switchTurn();
 }
 
 function c4Eval(b){
 let s=0;
-for(let r=0;r<6;r++){
-if(b[r][3]==="O")s+=4;
-else if(b[r][3]==="X")s-=4;
-}
+for(let r=0;r<6;r++){if(b[r][3]==="O")s+=4;else if(b[r][3]==="X")s-=4;}
 for(let r=0;r<6;r++)for(let c=0;c<7;c++)for(const [dr,dc] of [[0,1],[1,0],[1,1],[1,-1]]){
 const line=[];
 for(let k=0;k<4;k++){
@@ -992,8 +1238,7 @@ if(rr<0||rr>=6||cc<0||cc>=7){line.length=0;break;}
 line.push(b[rr][cc]);
 }
 if(line.length!==4)continue;
-const a=line.filter(x=>x==="O").length,x=line.filter(x=>x==="X").length;
-const e=4-a-x;
+const a=line.filter(x=>x==="O").length,x=line.filter(x=>x==="X").length,e=4-a-x;
 if(a&&x)continue;
 if(a===3&&e===1)s+=90;if(a===2&&e===2)s+=12;
 if(x===3&&e===1)s-=110;if(x===2&&e===2)s-=10;
@@ -1049,9 +1294,7 @@ function adjacent(t,r,c){
 if(t==="h"){const a=[];if(r>0)a.push([r-1,c]);if(r<3)a.push([r,c]);return a;}
 const a=[];if(c>0)a.push([r,c-1]);if(c<3)a.push([r,c]);return a;
 }
-function boxCount(){
-let n=0;for(let r=0;r<3;r++)for(let c=0;c<3;c++)if(boxes[r][c])n++;return n;
-}
+function boxCount(){let n=0;for(let r=0;r<3;r++)for(let c=0;c<3;c++)if(boxes[r][c])n++;return n}
 function allEdges(){
 const a=[];
 for(let r=0;r<4;r++)for(let c=0;c<3;c++)if(!hEdges[r][c])a.push(["h",r,c]);
@@ -1077,15 +1320,10 @@ boxes[br][bc]=p;gained++;
 }
 if(gained){
 if(p==="X")roundX+=gained;else roundO+=gained;
-if(boxCount()===9){
-finish(roundX===roundO?"draw":roundX>roundO?"X":"O");
-return;
-}
+if(boxCount()===9){finish(roundX===roundO?"draw":roundX>roundO?"X":"O");return;}
 sound("move");render();
 if(mode==="ai"&&turn==="O"&&!over)runAI();
-}else{
-switchTurn();
-}
+}else{switchTurn();}
 }
 function renderDots(){
 const board=document.createElement("div");board.className="dotsBoard";
@@ -1098,14 +1336,12 @@ const rr=r/2,cc=(c-1)/2;
 const b=document.createElement("button");
 b.className="edge h "+(hEdges[rr][cc]==="X"?"x":hEdges[rr][cc]==="O"?"o":"");
 b.disabled=over||aiBusy||!!hEdges[rr][cc];
-b.setAttribute("aria-label","Horizontal line");
 b.onclick=()=>playDots("h",rr,cc);item.appendChild(b);
 }else if(c%2===0){
 const rr=(r-1)/2,cc=c/2;
 const b=document.createElement("button");
 b.className="edge v "+(vEdges[rr][cc]==="X"?"x":vEdges[rr][cc]==="O"?"o":"");
 b.disabled=over||aiBusy||!!vEdges[rr][cc];
-b.setAttribute("aria-label","Vertical line");
 b.onclick=()=>playDots("v",rr,cc);item.appendChild(b);
 }else{
 const rr=(r-1)/2,cc=(c-1)/2;
@@ -1134,15 +1370,13 @@ else if(danger===best)choices.push(e);
 return choices[Math.floor(Math.random()*choices.length)];
 }
 
-/* MEMORY MATCH (4x4) */
+/* MEMORY MATCH */
 function renderMemory(){
 const board=document.createElement("div");board.className="memBoard";
 memCards.forEach((card,i)=>{
 const b=document.createElement("button");
 const show=card.open||card.matched;
-b.className="memCard"+
-(card.open?" open":"")+
-(card.matched?" matched "+(memOwner[i]==="O"?"o":"x"):"");
+b.className="memCard"+(card.open?" open":"")+(card.matched?" matched "+(memOwner[i]==="O"?"o":"x"):"");
 b.textContent=show?card.sym:"?";
 b.disabled=over||aiBusy||memLock||card.matched||card.open;
 b.onclick=()=>flipMemory(i);
@@ -1166,7 +1400,6 @@ if(memFlipped.length<2)return;
 memLock=true;
 const [a,b]=memFlipped;
 const cardA=memCards[a],cardB=memCards[b];
-
 if(cardA.sym===cardB.sym){
 memTimer=setTimeout(()=>{
 cardA.matched=true;cardB.matched=true;
@@ -1174,19 +1407,16 @@ cardA.open=false;cardB.open=false;
 memOwner[a]=turn;memOwner[b]=turn;
 memFlipped=[];memLock=false;
 if(turn==="X")roundX++;else roundO++;
-if(roundX+roundO===8){
-finish(roundX===roundO?"draw":roundX>roundO?"X":"O");
-return;
-}
+if(roundX+roundO===8){finish(roundX===roundO?"draw":roundX>roundO?"X":"O");return;}
 render();
 if(mode==="ai"&&turn==="O"&&!over)runAI();
-},260);
+},250);
 }else{
 memTimer=setTimeout(()=>{
 cardA.open=false;cardB.open=false;
 memFlipped=[];memLock=false;
 switchTurn();
-},650);
+},620);
 }
 }
 
@@ -1194,7 +1424,6 @@ function chooseMemory(){
 const unmatched=memCards.map((c,i)=>!c.matched&&!c.open?i:-1).filter(i=>i>=0);
 if(!unmatched.length)return;
 if(difficulty==="easy")return unmatched[Math.floor(Math.random()*unmatched.length)];
-
 const rememberProb=difficulty==="hard"?1:0.55;
 for(const sym of Object.keys(memSeen)){
 const known=[...memSeen[sym]].filter(i=>!memCards[i].matched&&!memCards[i].open);
@@ -1207,7 +1436,70 @@ if(sym===firstSym&&known.length>=1&&Math.random()<rememberProb)return known[0];
 return unmatched[Math.floor(Math.random()*unmatched.length)];
 }
 
-/* AI */
+/* NUMBER GUESS DUEL */
+function renderGuess(){
+const wrap=document.createElement("div");wrap.className="guessBox";
+const last=guessHistory[guessHistory.length-1];
+const hint=document.createElement("div");hint.className="guessHint";
+hint.textContent=last?last.msg:"Guess a number between "+guessLow+" and "+guessHigh;
+
+const row=document.createElement("div");row.className="guessRow";
+const inp=document.createElement("input");
+inp.type="number";inp.min=guessLow;inp.max=guessHigh;
+inp.placeholder=guessLow+"–"+guessHigh;
+inp.disabled=over||aiBusy;
+
+const btn=document.createElement("button");
+btn.className="primary";btn.textContent=t("guessBtn");
+btn.disabled=over||aiBusy;
+btn.onclick=()=>submitGuess(Number(inp.value));
+inp.onkeydown=e=>{if(e.key==="Enter")submitGuess(Number(inp.value))};
+
+row.append(inp,btn);
+
+const log=document.createElement("div");log.className="guessLog";
+guessHistory.slice(-8).forEach(h=>{
+const chip=document.createElement("span");chip.className="guessChip";
+chip.textContent=h.who+": "+h.val+" ("+h.dir+")";
+log.appendChild(chip);
+});
+
+wrap.append(hint,row,log);
+$("board").replaceChildren(wrap);
+if(!over&&!aiBusy)setTimeout(()=>inp.focus(),30);
+}
+
+function submitGuess(val){
+if(over||aiBusy)return;
+if(!Number.isInteger(val)||val<guessLow||val>guessHigh){
+showToast("Enter a number from "+guessLow+" to "+guessHigh);
+return;
+}
+sound("move");vibrate("move");
+if(val===guessSecret){
+guessHistory.push({who:pName(turn),val,dir:"🎯"});
+finish(turn,"("+guessSecret+")");
+return;
+}
+if(val<guessSecret){
+guessLow=Math.max(guessLow,val+1);
+guessHistory.push({who:pName(turn),val,dir:"↑",msg:pName(turn)+" guessed "+val+" — "+t("tooLow")});
+}else{
+guessHigh=Math.min(guessHigh,val-1);
+guessHistory.push({who:pName(turn),val,dir:"↓",msg:pName(turn)+" guessed "+val+" — "+t("tooHigh")});
+}
+switchTurn();
+}
+
+function chooseGuess(){
+if(difficulty==="easy")return Math.floor(Math.random()*(guessHigh-guessLow+1))+guessLow;
+if(difficulty==="hard")return Math.floor((guessLow+guessHigh)/2);
+const mid=Math.floor((guessLow+guessHigh)/2);
+const jitter=Math.floor((Math.random()-0.5)*Math.max(2,(guessHigh-guessLow)*0.35));
+return Math.min(guessHigh,Math.max(guessLow,mid+jitter));
+}
+
+/* AI RUNNER */
 function runAI(){
 if(over||mode!=="ai")return;
 aiBusy=true;render();
@@ -1227,13 +1519,356 @@ playDots(e[0],e[1],e[2],"O");
 const idx=chooseMemory();if(idx===undefined)return;
 flipMemory(idx);
 if(turn==="O"&&!over&&!memLock)runAI();
+}else if(game==="guess"){
+const g=chooseGuess();
+submitGuess(g);
 }
-},400);
+},420);
 }
+
+/* HIGHWAY BIKE RACER */
+function stopBikeLoop(){
+bikeRunning=false;
+if(bikeRAF)cancelAnimationFrame(bikeRAF);
+bikeRAF=null;
+}
+
+function getEquippedBike(){
+return bikesCatalog.find(b=>b.id===data.equippedBike)||bikesCatalog[0];
+}
+
+function shiftBikeLane(dir){
+if(!bikeRunning||over)return;
+const next=Math.max(0,Math.min(2,bikeLane+dir));
+if(next!==bikeLane){
+bikeLane=next;
+sound("move");vibrate("move");
+}
+}
+
+function buyOrEquipBike(id){
+const bike=bikesCatalog.find(b=>b.id===id);
+if(!bike)return;
+if(data.ownedBikes.includes(id)){
+data.equippedBike=id;
+save();
+renderBikeShell();
+showToast("Equipped "+bike.name);
+return;
+}
+if((data.coins||0)<bike.price){
+showToast("Need "+bike.price+" coins!");
+return;
+}
+data.coins-=bike.price;
+data.ownedBikes.push(id);
+data.equippedBike=id;
+save();
+updateHome();
+sound("win");
+renderBikeShell();
+showToast("Unlocked "+bike.name+"!");
+}
+
+function renderBikeShell(){
+const wrap=document.createElement("div");wrap.className="bikeWrap";
+
+const hud=document.createElement("div");hud.className="bikeHud";
+hud.innerHTML=
+'<div class="hudPill"><strong id="bikeScoreHud">'+Math.floor(bikeScore)+'</strong><span>SCORE</span></div>'+
+'<div class="hudPill"><strong id="bikeSpeedHud">'+Math.round(bikeSpeed*22)+' km/h</strong><span>SPEED</span></div>'+
+'<div class="hudPill"><strong id="bikeCoinHud">+'+bikeRunCoins+' 🪙</strong><span>RUN COINS</span></div>';
+
+const canvas=document.createElement("canvas");
+canvas.id="bikeCanvas";canvas.width=360;canvas.height=420;
+
+canvas.addEventListener("touchstart",e=>{
+if(e.touches.length)touchStartX=e.touches[0].clientX;
+},{passive:true});
+canvas.addEventListener("touchend",e=>{
+if(touchStartX===null||!e.changedTouches.length)return;
+const dx=e.changedTouches[0].clientX-touchStartX;
+touchStartX=null;
+if(Math.abs(dx)>22)shiftBikeLane(dx>0?1:-1);
+},{passive:true});
+
+canvas.addEventListener("click",()=>{
+if(game==="bike"&&over&&Date.now()-bikeCrashTime>450){
+restartGame();
+}
+});
+
+const steer=document.createElement("div");steer.className="steerRow";
+const leftBtn=document.createElement("button");leftBtn.className="steerBtn";leftBtn.textContent="◀ LEFT";
+leftBtn.onclick=()=>shiftBikeLane(-1);
+const rightBtn=document.createElement("button");rightBtn.className="steerBtn";rightBtn.textContent="RIGHT ▶";
+rightBtn.onclick=()=>shiftBikeLane(1);
+steer.append(leftBtn,rightBtn);
+
+const gTitle=document.createElement("div");gTitle.className="garageTitle";
+gTitle.innerHTML='<span>🏍️ '+t("garage")+'</span><span style="color:var(--gold)">🪙 '+Math.floor(data.coins||0)+'</span>';
+
+const gGrid=document.createElement("div");gGrid.className="garageGrid";
+bikesCatalog.forEach(b=>{
+const owned=data.ownedBikes.includes(b.id);
+const eq=data.equippedBike===b.id;
+const card=document.createElement("div");
+card.className="bikeCard"+(eq?" equipped":"");
+card.innerHTML=
+'<div class="bikeCardTop"><span>'+b.icon+' '+b.name+'</span></div>'+
+'<div class="bikeCardSub">'+b.desc+'</div>';
+const btn=document.createElement("button");
+btn.className="bikeCardBtn"+(eq?" eq":owned?" owned":"");
+btn.textContent=eq?t("equipped"):owned?t("equip"):t("buy")+" ("+b.price+" 🪙)";
+btn.onclick=()=>buyOrEquipBike(b.id);
+card.appendChild(btn);
+gGrid.appendChild(card);
+});
+
+wrap.append(hud,canvas,steer,gTitle,gGrid);
+$("board").replaceChildren(wrap);
+}
+
+function startBikeGame(){
+stopBikeLoop();
+over=false;
+bikeLane=1;
+bikeX=180;
+bikeScore=0;
+bikeRunCoins=0;
+bikeObstacles=[];
+bikeCoinsList=[];
+bikeFrame=0;
+bikeSpeed=difficulty==="easy"?4.2:difficulty==="hard"?6.6:5.3;
+bikeRunning=true;
+loopBike();
+}
+
+function drawBikeSprite(ctx,x,y,color,accent,isEnemy){
+ctx.save();
+ctx.translate(x,y);
+if(isEnemy)ctx.rotate(Math.PI);
+
+ctx.fillStyle="rgba(0,0,0,0.42)";
+ctx.beginPath();
+ctx.ellipse(0,4,15,27,0,0,Math.PI*2);
+ctx.fill();
+
+ctx.fillStyle="#090c12";
+ctx.beginPath();
+ctx.roundRect(-4,-31,8,12,3);
+ctx.roundRect(-4,19,8,12,3);
+ctx.fill();
+
+ctx.strokeStyle="#cbd5e1";
+ctx.lineWidth=2.5;
+ctx.beginPath();
+ctx.moveTo(-4,-22);ctx.lineTo(-14,-13);
+ctx.moveTo(4,-22);ctx.lineTo(14,-13);
+ctx.moveTo(-15,-13);ctx.lineTo(15,-13);
+ctx.stroke();
+
+ctx.fillStyle=color;
+ctx.beginPath();
+ctx.moveTo(0,-21);ctx.lineTo(8,-9);ctx.lineTo(6,19);ctx.lineTo(-6,19);ctx.lineTo(-8,-9);
+ctx.closePath();
+ctx.fill();
+
+ctx.fillStyle=accent;
+ctx.fillRect(-2,-16,4,31);
+ctx.fillStyle="#94a3b8";
+ctx.fillRect(7,6,3,13);
+
+ctx.fillStyle=isEnemy?"#334155":"#1e293b";
+ctx.beginPath();
+ctx.roundRect(-9,-6,18,11,5);
+ctx.fill();
+
+ctx.fillStyle="#f8fafc";
+ctx.beginPath();
+ctx.arc(0,1,6.8,0,Math.PI*2);
+ctx.fill();
+
+ctx.fillStyle=isEnemy?"#ff3b5c":"#fff1a8";
+ctx.beginPath();
+ctx.arc(0,-25,2.8,0,Math.PI*2);
+ctx.fill();
+
+ctx.restore();
+}
+
+function spawnExplosion(x,y){
+bikeSparks=[];
+const cols=["#ff5277","#ffd04c","#ff9f43","#ffffff"];
+for(let i=0;i<26;i++){
+const ang=(Math.PI*2*i)/26+Math.random()*0.2;
+const spd=1.5+Math.random()*4.5;
+bikeSparks.push({
+x,y,
+vx:Math.cos(ang)*spd,
+vy:Math.sin(ang)*spd,
+r:3+Math.random()*4,
+color:cols[i%cols.length],
+life:24
+});
+}
+}
+
+function drawCrashOverlay(ctx,canvas,finalScore){
+const W=canvas.width,H=canvas.height;
+ctx.fillStyle="rgba(8,11,24,0.76)";
+ctx.fillRect(0,0,W,H);
+drawBikeSprite(ctx,bikeX,H-75,getEquippedBike().color,getEquippedBike().accent,false);
+
+for(let i=bikeSparks.length-1;i>=0;i--){
+const s=bikeSparks[i];
+s.x+=s.vx;s.y+=s.vy;s.life--;
+ctx.globalAlpha=Math.max(0,s.life/24);
+ctx.fillStyle=s.color;
+ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();
+}
+ctx.globalAlpha=1;
+
+ctx.fillStyle="#ff6489";ctx.font="bold 24px Arial";ctx.textAlign="center";
+ctx.fillText("💥 CRASHED!",W/2,H/2-26);
+ctx.fillStyle="#ffffff";ctx.font="bold 18px Arial";
+ctx.fillText("Score: "+finalScore,W/2,H/2+4);
+ctx.fillStyle="#42c9ff";ctx.font="bold 14px Arial";
+ctx.fillText("Tap screen to play again",W/2,H/2+34);
+}
+
+function loopBike(){
+if(!bikeRunning)return;
+const canvas=$("bikeCanvas");
+if(!canvas){stopBikeLoop();return;}
+const ctx=canvas.getContext("2d");
+const W=canvas.width,H=canvas.height;
+const laneCenters=[80,180,280];
+const equipped=getEquippedBike();
+
+bikeFrame++;
+bikeSpeed+=0.0022;
+bikeScore+=bikeSpeed*0.18;
+bikeRoadOffset=(bikeRoadOffset+bikeSpeed*1.6)%48;
+
+const targetX=laneCenters[bikeLane];
+bikeX+=(targetX-bikeX)*equipped.handling;
+
+const spawnInterval=Math.max(28,Math.round(68-bikeSpeed*3.4));
+if(bikeFrame%spawnInterval===0){
+const lane=Math.floor(Math.random()*3);
+const colors=["#ff5277","#ff9f43","#39d9a0","#a66bff","#54a0ff"];
+const col=colors[Math.floor(Math.random()*colors.length)];
+bikeObstacles.push({lane,x:laneCenters[lane],y:-45,color:col});
+if(Math.random()<0.65){
+const coinLane=(lane+1+Math.floor(Math.random()*2))%3;
+bikeCoinsList.push({lane:coinLane,x:laneCenters[coinLane],y:-45});
+}
+}
+
+ctx.fillStyle="#2d5a27";
+ctx.fillRect(0,0,W,H);
+ctx.fillStyle="#262d3d";
+ctx.fillRect(30,0,W-60,H);
+
+for(let y=-48+bikeRoadOffset;y<H;y+=48){
+ctx.fillStyle="#e53935";ctx.fillRect(24,y,6,24);ctx.fillRect(W-30,y,6,24);
+ctx.fillStyle="#f4f6ff";ctx.fillRect(24,y+24,6,24);ctx.fillRect(W-30,y+24,6,24);
+}
+
+ctx.strokeStyle="rgba(255,255,255,0.35)";
+ctx.lineWidth=3;
+ctx.setLineDash([22,26]);
+ctx.lineDashOffset=-bikeRoadOffset;
+[130,230].forEach(lx=>{
+ctx.beginPath();ctx.moveTo(lx,0);ctx.lineTo(lx,H);ctx.stroke();
+});
+ctx.setLineDash([]);
+
+for(let i=bikeCoinsList.length-1;i>=0;i--){
+const c=bikeCoinsList[i];
+c.y+=bikeSpeed*1.35;
+ctx.fillStyle="#ffd04c";
+ctx.beginPath();ctx.arc(c.x,c.y,11,0,Math.PI*2);ctx.fill();
+ctx.strokeStyle="#b8860b";ctx.lineWidth=2;ctx.stroke();
+ctx.fillStyle="#5c4300";ctx.font="bold 11px Arial";ctx.textAlign="center";ctx.fillText("₹",c.x,c.y+4);
+
+if(Math.abs(c.x-bikeX)<26&&Math.abs(c.y-(H-75))<32){
+const gained=Math.round(5*equipped.coinMult);
+bikeRunCoins+=gained;
+data.coins=(data.coins||0)+gained;
+sound("coin");
+bikeCoinsList.splice(i,1);
+continue;
+}
+if(c.y>H+30)bikeCoinsList.splice(i,1);
+}
+
+for(let i=bikeObstacles.length-1;i>=0;i--){
+const ob=bikeObstacles[i];
+ob.y+=bikeSpeed*1.55;
+drawBikeSprite(ctx,ob.x,ob.y,ob.color,"#ffffff",true);
+
+if(Math.abs(ob.x-bikeX)<22&&Math.abs(ob.y-(H-75))<44){
+stopBikeLoop();
+over=true;
+bikeCrashTime=Date.now();
+spawnExplosion(bikeX,H-75);
+const finalScore=Math.floor(bikeScore);
+const isRecord=finalScore>(data.bikeBest||0);
+if(isRecord)data.bikeBest=finalScore;
+if(finalScore>=500)unlock("roadrunner");
+if(!Array.isArray(data.playedGames))data.playedGames=[];
+if(!data.playedGames.includes("bike"))data.playedGames.push("bike");
+if(["xo","c4","dots","memory","guess","bike"].every(g=>data.playedGames.includes(g)))unlock("allgames");
+
+data.matches++;
+refreshDailyQuest();
+data.quest=Math.min(3,data.quest+1);
+if(data.quest===3&&!data.questClaimed){
+data.questClaimed=true;data.xp+=50;data.coins=(data.coins||0)+30;
+}
+const xpEarned=Math.max(10,Math.min(60,Math.floor(finalScore/15)));
+addXP(xpEarned);
+data.recent.unshift("Highway Bike Racer — "+finalScore+" pts (+"+bikeRunCoins+" 🪙)");
+data.recent=data.recent.slice(0,12);
+save();updateHome();
+$("result").textContent=(isRecord?"🏆 NEW RECORD! ":"💥 CRASHED! ")+finalScore+" pts (+"+xpEarned+" XP)";
+sound("crash");vibrate("crash");
+if(isRecord)confetti();
+renderBikeShell();
+const c2=$("bikeCanvas");
+if(c2){
+const ctx2=c2.getContext("2d");
+ctx2.fillStyle="#2d5a27";ctx2.fillRect(0,0,W,H);
+ctx2.fillStyle="#262d3d";ctx2.fillRect(30,0,W-60,H);
+drawCrashOverlay(ctx2,c2,finalScore);
+}
+updateInfo();
+return;
+}
+if(ob.y>H+50)bikeObstacles.splice(i,1);
+}
+
+drawBikeSprite(ctx,bikeX,H-75,equipped.color,equipped.accent,false);
+
+const sHud=$("bikeScoreHud"),spHud=$("bikeSpeedHud"),cHud=$("bikeCoinHud");
+if(sHud)sHud.textContent=Math.floor(bikeScore);
+if(spHud)spHud.textContent=Math.round(bikeSpeed*22)+" km/h";
+if(cHud)cHud.textContent="+"+bikeRunCoins+" 🪙";
+
+bikeRAF=requestAnimationFrame(loopBike);
+    }
+
+document.addEventListener("keydown",e=>{
+if(game==="bike"&&bikeRunning){
+if(e.key==="ArrowLeft"||e.key==="a"||e.key==="A")shiftBikeLane(-1);
+if(e.key==="ArrowRight"||e.key==="d"||e.key==="D")shiftBikeLane(1);
+}
+});
 
 document.body.classList.toggle("light",data.theme==="light");
 applyLanguage();
-updateHome();
 </script>
 </body>
 </html>
